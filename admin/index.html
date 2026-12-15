@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Panel • Sai Utakata</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header>
+  <strong>Admin Panel</strong>
+  <span id="state" role="status"></span>
+  <button id="undo" disabled>↶ এক ধাপ পেছনে</button>
+  <button id="save" class="pri" disabled>সেভ করো</button>
+</header>
+<nav id="nav" aria-label="বিভাগ"></nav>
+<main id="form"></main>
+<aside id="view"><div><b>কেমন দেখাবে</b><button id="again">আবার চালাও</button></div><div id="frame"></div></aside>
+<div id="toast" role="status" hidden></div>
+<dialog id="pick"><form method="dialog"><h2>ফাইল বেছে নাও</h2><button>বন্ধ করো</button></form><div></div></dialog>
+<script src="../js/math.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
