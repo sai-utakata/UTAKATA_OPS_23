@@ -30,13 +30,13 @@
   const hushed = new Set(), hush = v => { held = true; v.muted = true; hushed.add(v); hint.show(); };
   /* শব্দ আটকে থাকলে ছোট চরিত্রটা লাফিয়ে ডাকে। একবার ছুঁলে চিরদিনের জন্য চলে যায়। */
   const hint = {
-    el: $('#hint'), s: null, x: 0, from: 0, to: 0, u: 1, wait: .8, on: false, gone: (() => { try { return localStorage.getItem('sai-heard3') === '1'; } catch (e) { return false; } })(),
+    el: $('#hint'), s: null, x: 0, from: 0, to: 0, u: 1, wait: .8, on: false, gone: false, /* প্রতিবার সাইট খুললেই আসে, প্রথম ক্লিকে চলে যায় */
     /* রিফ্রেশ (F5, Ctrl+R) বা শুধু Ctrl/Shift চাপা কে "ক্লিক" ধরা হয় না, নইলে রিফ্রেশেই চরিত্রটা চিরদিনের জন্য চলে যেত */
     real(e) { if (!e || e.type !== 'keydown') return !!e; return !(e.ctrlKey || e.metaKey || e.altKey || /^(F\d+|Control|Shift|Alt|Meta|CapsLock|Tab|Escape|BrowserRefresh)$/.test(e.key)); },
     show() { if (this.gone || this.on) return; this.on = true; this.el.hidden = false; this.make(); },
     /* অধ্যায়ের চিত্রের পাশের সেই মেয়েটা, একই আকারে */
     make() { if (this.s || !this.on || !hint.ready) return; const c = $('canvas', this.el); this.s = new Cast.Buddy(c, 6); this.s.size(c.clientWidth, c.clientHeight); this.s.feel('happy', 2); this.s.say('Click on me and play the sound'); },
-    bye() { this.gone = true; try { localStorage.setItem('sai-heard3', '1'); } catch (e) { } if (!this.on) return; this.on = false; this.el.classList.add('bye'); setTimeout(() => { this.el.hidden = true; }, 400); },
+    bye() { this.gone = true; if (!this.on) return; this.on = false; this.el.classList.add('bye'); setTimeout(() => { this.el.hidden = true; }, 400); },
     /* ডানদিকের ফাঁকা কোণেই অল্প এদিক-ওদিক লাফায়, কোনো লেখার ওপরে যায় না */
     frame(dt) {
       const s = this.s; if (!this.on || !s) return; s.frame(dt); if (calm) return;
