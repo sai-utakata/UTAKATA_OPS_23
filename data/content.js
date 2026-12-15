@@ -65,7 +65,7 @@ window.SITE = {
  ],
  "drop": {
   "on": true,
-  "clientId": ""
+  "clientId": "506060707717-mt5agc8sqqc965e0k9f9k4v5cqtf2i7f.apps.googleusercontent.com"
  },
  "clips": {
   "enter": {
