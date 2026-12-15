@@ -30,11 +30,13 @@
   const hushed = new Set(), hush = v => { held = true; v.muted = true; hushed.add(v); hint.show(); };
   /* শব্দ আটকে থাকলে ছোট চরিত্রটা লাফিয়ে ডাকে। একবার ছুঁলে চিরদিনের জন্য চলে যায়। */
   const hint = {
-    el: $('#hint'), s: null, x: 0, from: 0, to: 0, u: 1, wait: .8, on: false, gone: (() => { try { return localStorage.getItem('sai-heard2') === '1'; } catch (e) { return false; } })(),
+    el: $('#hint'), s: null, x: 0, from: 0, to: 0, u: 1, wait: .8, on: false, gone: (() => { try { return localStorage.getItem('sai-heard3') === '1'; } catch (e) { return false; } })(),
+    /* রিফ্রেশ (F5, Ctrl+R) বা শুধু Ctrl/Shift চাপা কে "ক্লিক" ধরা হয় না, নইলে রিফ্রেশেই চরিত্রটা চিরদিনের জন্য চলে যেত */
+    real(e) { if (!e || e.type !== 'keydown') return !!e; return !(e.ctrlKey || e.metaKey || e.altKey || /^(F\d+|Control|Shift|Alt|Meta|CapsLock|Tab|Escape|BrowserRefresh)$/.test(e.key)); },
     show() { if (this.gone || this.on) return; this.on = true; this.el.hidden = false; this.make(); },
     /* অধ্যায়ের চিত্রের পাশের সেই মেয়েটা, একই আকারে */
     make() { if (this.s || !this.on || !hint.ready) return; const c = $('canvas', this.el); this.s = new Cast.Buddy(c, 6); this.s.size(c.clientWidth, c.clientHeight); this.s.feel('happy', 2); this.s.say('Click on me and play the sound'); },
-    bye() { this.gone = true; try { localStorage.setItem('sai-heard2', '1'); } catch (e) { } if (!this.on) return; this.on = false; this.el.classList.add('bye'); setTimeout(() => { this.el.hidden = true; }, 400); },
+    bye() { this.gone = true; try { localStorage.setItem('sai-heard3', '1'); } catch (e) { } if (!this.on) return; this.on = false; this.el.classList.add('bye'); setTimeout(() => { this.el.hidden = true; }, 400); },
     /* ডানদিকের ফাঁকা কোণেই অল্প এদিক-ওদিক লাফায়, কোনো লেখার ওপরে যায় না */
     frame(dt) {
       const s = this.s; if (!this.on || !s) return; s.frame(dt); if (calm) return;
@@ -52,7 +54,7 @@
   /* অ্যাপ হিসেবে রাখার ব্যবস্থা (ব্রাউজারের নিজের ইনস্টল আইকন দিয়ে) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
   snd.onclick = () => { if (held) return unlock(); sound = !sound; film.muted = !sound; sndUI(); };
-  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; hint.bye(); film.muted = !sound; hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
+  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
   for (const n of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, unlock, true);
   async function intro() {
     await mineUp; playFilm(); await Promise.race([document.fonts ? document.fonts.load('160px "Great Vibes"', CFG.name) : 0, wait(1600)]).catch(() => { });
@@ -226,7 +228,7 @@
   function step(dt) { hint.frame(dt); if (trip) return; tick++; fxFrame(dt); fol.frame(dt); if (view === 'chapter') { if (!melt.busy) boards.forEach(b => b.vis && b.frame(dt)); end.frame(); bg.frame(); sigh.frame(dt); } }
   function loop(T) { const dt = cl((T - last) / 1000, 0, .05); last = T; step(dt); requestAnimationFrame(loop); }
   const start = () => {
-    lw = innerWidth; hint.ready = true; hint.show(); hint.make(); ['pointerdown', 'keydown'].forEach(n => addEventListener(n, () => { if (hint.on) hint.bye(); }, true)); fol.s = new Chibi($('#fol'), 97); fol.size(); const R = document.documentElement.style; R.setProperty('--g1', Chibi.pic('joy', 'happy', 520, 560, 250)); R.setProperty('--g2', Puppet.face('half', 'smile', 262, 290, 225));
+    lw = innerWidth; hint.ready = true; hint.show(); hint.make(); ['pointerdown', 'keydown'].forEach(n => addEventListener(n, e => { if (hint.on && hint.real(e)) hint.bye(); }, true)); fol.s = new Chibi($('#fol'), 97); fol.size(); const R = document.documentElement.style; R.setProperty('--g1', Chibi.pic('joy', 'happy', 520, 560, 250)); R.setProperty('--g2', Puppet.face('half', 'smile', 262, 290, 225));
     if (/^#\/\d+/.test(location.hash)) { $('#nm').setAttribute('width', 1060); route(); } resize(); requestAnimationFrame(loop); if (document.fonts) document.fonts.ready.then(resize);
   };
   Promise.all([Puppet.ready, Chibi.ready]).then(start); if (!/^#\/\d+/.test(location.hash)) { toMenu(false); menu.classList.remove('on'); $('#nm').setAttribute('width', 0); intro(); }
