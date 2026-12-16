@@ -125,7 +125,7 @@
       T.map((t, i) => {
         const p = t.pos = t.pos || [50, 50];
         return box(el('div', { className: 'row head' }, el('b', { textContent: 'থিম ' + bn(i + 1) + (i ? '' : ' (শুরুতে এটাই চলে)') }), arrows(T, i), btn('মুছে ফেলো', () => drop(T, i, 'থিম'), 'del', { disabled: T.length < 2 })),
-          text(t, 'title', 'নাম'), media(t, 'video', 'ভিডিও', 'v', x => { t.poster = x.poster; t.thumb = x.thumb; }), media(t, 'thumb', 'ছোট ছবি', 'i'), check(t, 'silent', 'এই ভিডিওতে শব্দ নেই'),
+          text(t, 'title', 'নাম'), media(t, 'video', 'ভিডিও', 'v', x => { t.poster = x.poster; t.thumb = x.thumb; }), media(t, 'thumb', 'ছোট ছবি', 'i'), check(t, 'silent', 'এই ভিডিওতে শব্দ নেই'), check(t, 'tall', 'লম্বা ভিডিও (মোবাইলে তোলা): কাটবে না, পুরোটা দেখাবে'),
           el('div', { className: 'two' }, ['কম্পিউটারে', 'মোবাইলে'].map((n, j) => lab(n + ' কোন পাশটা দেখাবে (বাঁ ↔ ডান)', el('input', { type: 'range', min: 0, max: 100, value: p[j], oninput: e => { p[j] = +e.target.value; changed(true); } })))));
       }),
       btn('+ নতুন থিম', () => { T.push({ title: 'নতুন থিম', video: '', poster: '', thumb: '', pos: [50, 50] }); changed(); draw(); $('#form').scrollTop = 1e6; }, 'pri')];
