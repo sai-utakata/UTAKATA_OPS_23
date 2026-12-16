@@ -13,8 +13,8 @@ button, input { font: inherit; color: inherit; } button { cursor: pointer; borde
 /* লম্বা ভিডিও: কাটে না, পুরোটা ডানদিকে দাঁড়িয়ে থাকে; ফাঁকা জায়গায় একই ছবির ঝাপসা রং */
 #filmbg { position: absolute; inset: -60px; background: center / cover no-repeat; filter: blur(34px) brightness(.62) saturate(1.2); display: none; }
 #menu.tall #filmbg { display: block; }
-#menu.tall #film { object-fit: contain; object-position: 82% 50%; }
-@media (max-width: 899px) { #filmbg { inset: -40px -40px auto; height: calc(47vh + 40px); } #menu.tall #film { object-position: 50% 50%; } }
+#menu.tall #film { object-fit: contain; object-position: 50% 50%; left: max(48vw, 650px); width: calc(100% - max(48vw, 650px)); } /* তালিকা আর নামের ডানদিকের ফাঁকা জায়গাতেই থাকে */
+@media (max-width: 899px) { #filmbg { inset: -40px -40px auto; height: calc(47vh + 40px); } #menu.tall #film { object-position: 50% 50%; left: 0; width: 100%; } }
 #film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--px, 32%) 50%; }
 #side { position: absolute; left: 0; top: 0; bottom: 0; width: 47%; padding: 2.4vh 0 2.6vh 3vw; display: flex; flex-direction: column; background: linear-gradient(90deg, rgba(12, 30, 84, .62), rgba(12, 30, 84, .34) 62%, transparent); }
 #name { width: min(100%, 560px); line-height: 0; } #name svg { width: 100%; overflow: visible; }

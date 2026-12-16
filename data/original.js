@@ -61,7 +61,7 @@ window.SITE = {
     50,
     50
    ]
-  },{"title":"ফ্লপ নাচ","video":"media/theme6.mp4","poster":"media/theme6.jpg","thumb":"media/thumb6.jpg","pos":[50,50],"tall":true},{"title":"রেম কসপ্লে","video":"media/theme7.mp4","poster":"media/theme7.jpg","thumb":"media/thumb7.jpg","pos":[50,50],"tall":true},{"title":"গার্ল লাইক মি","video":"media/theme8.mp4","poster":"media/theme8.jpg","thumb":"media/thumb8.jpg","pos":[50,50],"tall":true}
+  },{"title":"ফ্লপ নাচ","video":"media/theme6.mp4","poster":"media/theme6.jpg","thumb":"media/thumb6.jpg","pos":[50,50],"tall":true},{"title":"রেম কসপ্লে","video":"media/theme7.mp4","poster":"media/theme7.jpg","thumb":"media/thumb7.jpg","pos":[50,50],"tall":true},{"title":"গার্ল লাইক মি","video":"media/theme8.mp4","poster":"media/theme8.jpg","thumb":"media/thumb8.jpg","pos":[50,50],"tall":true},{"title":"কালারফুল মেয়েরা","video":"media/theme9.mp4","poster":"media/theme9.jpg","thumb":"media/thumb9.jpg","pos":[50,50]},{"title":"কর্টিসল মিটার","video":"media/theme10.mp4","poster":"media/theme10.jpg","thumb":"media/thumb10.jpg","pos":[50,50],"tall":true}
  ],
  "drop": {
   "on": true,
