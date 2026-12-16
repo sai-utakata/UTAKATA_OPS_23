@@ -39,7 +39,7 @@
     bye() { this.gone = true; if (!this.on) return; this.on = false; this.el.classList.add('bye'); setTimeout(() => { this.el.hidden = true; }, 400); },
     /* ডানদিকের ফাঁকা কোণেই অল্প এদিক-ওদিক লাফায়, কোনো লেখার ওপরে যায় না */
     frame(dt) {
-      const s = this.s; if (!this.on || !s) return; s.frame(dt); if (calm) return;
+      const s = this.s; if (!this.on || !s) return; const away = view !== 'menu'; if (this.el.classList.toggle('away', away), away) return; /* অধ্যায়ের লেখার ওপর আসে না, শুধু প্রথম পাতায় */ s.frame(dt); if (calm) return;
       if (this.u >= 1) { this.wait -= dt; if (this.wait <= 0) { this.from = this.x; this.to = this.x < -10 ? 0 : -(mob() ? 36 : 90); this.u = 0; this.wait = 1.1 + Math.random() * .8; if (Math.random() < .5) s.feel('happy', 1.2); } }
       let y = 0; if (this.u < 1) { this.u = Math.min(1, this.u + dt / .7); const k = this.u < .5 ? 2 * this.u * this.u : 1 - (-2 * this.u + 2) ** 2 / 2; this.x = this.from + (this.to - this.from) * k; y = -Math.sin(Math.PI * this.u) * (mob() ? 12 : 18); }
       this.el.style.translate = `${this.x.toFixed(1)}px ${y.toFixed(1)}px`;
