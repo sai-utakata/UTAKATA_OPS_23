@@ -56,7 +56,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   { let k = -1; try { const v = localStorage.getItem('sai-theme'); k = THEME.findIndex(T => T.video === v); } catch (e) { } setTheme(k > 0 ? k : 0); }
   /* অ্যাপ হিসেবে রাখার ব্যবস্থা (ব্রাউজারের নিজের ইনস্টল আইকন দিয়ে) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
-  snd.onclick = () => { if (held) return unlock(); sound = !sound; film.muted = !sound; sndUI(); };
+  snd.onclick = () => { if (held) return unlock(); sound = !sound; film.muted = !sound; if (bg.on) bg.V[bg.n].muted = !sound; sndUI(); };
   const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; if (view === 'menu' && film.paused && now()) film.play().catch(() => { }); hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
   for (const n of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, unlock, true);
   async function intro() {
@@ -75,9 +75,9 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
     roll(v) { v.currentTime = 0; v.muted = !voice || !sound; v.play().catch(e => { if (e.name === 'NotAllowedError' && !v.muted) { hush(v); v.play().catch(() => { }); } }); },
     play() { if (calm || this.on || this.off) return; this.on = true; this.V.forEach((v, i) => { v.style.zIndex = i === this.n ? 1 : 0; }); this.roll(this.V[this.n]); },
     stop() { this.on = false; this.V.forEach(v => v.pause()); },
-    frame() { if (!this.on) return; const a = this.V[this.n], b = this.V[1 - this.n]; if (!a.duration || a.currentTime < a.duration - .45) return; this.n = 1 - this.n; this.roll(b); b.style.zIndex = 1; a.style.zIndex = 0; b.animate([{ opacity: 0 }, { opacity: 1 }], 400); }
+    frame() { if (!this.on) return; const a = this.V[this.n], b = this.V[1 - this.n]; if (!a.duration || a.currentTime < a.duration - .45) return; this.n = 1 - this.n; a.muted = true; this.roll(b); b.style.zIndex = 1; a.style.zIndex = 0; b.animate([{ opacity: 0 }, { opacity: 1 }], 400); }
   });
-  const end = Loop(outro, true), bg = Loop($('#bg')), sigh = new Drag($('#drag'), calm, SITE.ending);
+  const end = Loop(outro, true), bg = Loop($('#bg'), true), sigh = new Drag($('#drag'), calm, SITE.ending);
 
   /* ---------- Drop yours: নিজের ভিডিও, প্রথম পাতা আর অধ্যায়ের জন্য আলাদা ---------- */
   const DROP = SITE.drop || {}, mine = new Mine({
@@ -167,7 +167,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
     setTimeout(() => b.classList.add('done'), delay + b._d + 300); if (!b._w.length || mob() && delay > 900) return;
     setTimeout(() => { const W = b._w, n = Math.min(16, W.length), k = []; for (let i = 0; i < n; i++) { const r = W[n < 2 ? 0 : Math.round(i * (W.length - 1) / (n - 1))].getBoundingClientRect(); k.push({ transform: `translate(${r.right + scrollX}px,${r.bottom + scrollY - 26}px) rotate(${i % 2 ? 6 : -6}deg)`, opacity: 1 }); } k.push({ ...k[k.length - 1], opacity: 0 }); if (penA) penA.cancel(); penA = pen.animate(k, { duration: b._d + 150 }); }, delay);
   }
-  const seen = e => { if (melt.busy && (e.target === outro || e.target === sigh.el)) return void late.set(e.target, e); const b = boards.find(x => x.el === e.target); if (b) b.vis = e.isIntersecting; if (e.target === sigh.el) { if (e.intersectionRatio > .45) sigh.play(); else if (!e.isIntersecting) sigh.stop(); } if (e.target === outro) { outro.vis = e.isIntersecting; if (e.isIntersecting && e.intersectionRatio > .45) { if (!outro.hi) { outro.hi = true; store.set(ci); end.play(); } } else if (!e.isIntersecting) { outro.hi = false; end.stop(); } } };
+  const seen = e => { if (melt.busy && (e.target === outro || e.target === sigh.el)) return void late.set(e.target, e); const b = boards.find(x => x.el === e.target); if (b) b.vis = e.isIntersecting; if (e.target === sigh.el) { if (e.intersectionRatio > .45) sigh.play(); else if (!e.isIntersecting) sigh.stop(); } if (e.target === outro) { outro.vis = e.isIntersecting; if (e.isIntersecting && e.intersectionRatio > .45) { if (!outro.hi) { outro.hi = true; store.set(ci); bg.V.forEach(v => { v.muted = true; }); end.play(); } } else if (!e.isIntersecting) { outro.hi = false; end.stop(); if (bg.on) bg.V[bg.n].muted = !sound; } } };
   function watch() {
     melt.prepare(); io = new IntersectionObserver(E => E.forEach(seen), { threshold: [0, .5] });
     boards.forEach(b => io.observe(b.el)); outro.vis = false; io.observe(outro); if (!sigh.el.hidden) io.observe(sigh.el); if (calm) return;
