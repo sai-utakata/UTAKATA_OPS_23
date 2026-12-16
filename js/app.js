@@ -46,15 +46,15 @@
     }
   };
   const playFilm = async () => {
-    if (calm || !now()) return film.pause(); film.muted = !sound; held = false;
-    try { await film.play(); } catch (e) { if (e.name === 'NotAllowedError' && !film.muted) { hush(film); film.play().catch(() => { }); } } sndUI();
+    if (!now()) return film.pause(); film.muted = !sound; held = false;
+    try { await film.play(); } catch (e) { /* শব্দ ছাড়াও আটকে দিলে (ব্যাটারি সেভার, লো পাওয়ার মোড) প্রথম ছোঁয়াতেই চলবে: unlock দেখো */ if (e.name === 'NotAllowedError') { hush(film); film.play().catch(() => { }); } } sndUI();
   };
   const setTheme = i => { th = i; const T = now(); if (!T) { $('#themes').innerHTML = ''; return; } const p = T.pos || [50, 50]; menu.style.setProperty('--px', p[0] + '%'); menu.style.setProperty('--pm', p[1] + '%'); [...$('#themes').children].forEach((b, j) => b.hidden = !own && j === i); if (film.getAttribute('src') !== T.video) { const first = !film.getAttribute('src'); film.removeAttribute('poster'); src(film, T.video, T.poster); if (!first && view === 'menu') playFilm(); } sndUI(); };
   THEME.forEach((T, i) => { const b = document.createElement('button'), m = new Image(); b.title = T.title; b.setAttribute('aria-label', 'থিম: ' + T.title); m.alt = ''; m.src = T.thumb || T.poster || ''; b.append(m); b.onclick = () => { if (own) mine.pick('', 'menu'); setTheme(i); }; $('#themes').append(b); }); setTheme(0);
   /* অ্যাপ হিসেবে রাখার ব্যবস্থা (ব্রাউজারের নিজের ইনস্টল আইকন দিয়ে) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
   snd.onclick = () => { if (held) return unlock(); sound = !sound; film.muted = !sound; sndUI(); };
-  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
+  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; if (view === 'menu' && film.paused && now()) film.play().catch(() => { }); hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
   for (const n of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, unlock, true);
   async function intro() {
     await mineUp; playFilm(); await Promise.race([document.fonts ? document.fonts.load('160px "Great Vibes"', CFG.name) : 0, wait(1600)]).catch(() => { });
