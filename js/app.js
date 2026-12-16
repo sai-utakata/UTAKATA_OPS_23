@@ -7,7 +7,8 @@
   const menu = $('#menu'), chap = $('#chapter'), film = $('#film'), list = $('#list'), notes = $('#notes'), outro = $('#outro'), mob = () => innerWidth < 900;
   const store = { get() { try { return JSON.parse(localStorage.getItem('sai-read')) || {}; } catch (e) { return {}; } }, set(k) { try { const o = store.get(); o[k] = 1; localStorage.setItem('sai-read', JSON.stringify(o)); } catch (e) { } } };
   const JOKE = SITE.jokes.length ? SITE.jokes : ['হুম।'], BYE = SITE.byes.length ? SITE.byes : ['অধ্যায় শেষ!'];
-  let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: innerWidth / 2, y: innerHeight / 2, seen: false, t: 0, v: 0, el: null };
+  let bi = 0, bgMine = '';
+let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: innerWidth / 2, y: innerHeight / 2, seen: false, t: 0, v: 0, el: null };
 
   /* ---------- ছোট ঝিকিমিকি ---------- */
   const fx = $('#fx'), fc = fx.getContext('2d'); let sp = [];
@@ -19,7 +20,7 @@
   { const R = document.documentElement.style, t = $('#name text'), fit = () => { const w = t.getBBox().width; if (w > 60) $('#name svg').setAttribute('viewBox', `0 0 ${Math.max(900, w + 50)} 230`); };
     t.textContent = CFG.name; $('#name').setAttribute('aria-label', CFG.name); $('#sub').textContent = CFG.subtitle; t.style.fill = CFG.nameColor; fit(); if (document.fonts) document.fonts.load('160px "Great Vibes"', CFG.name).then(fit, () => { });
     R.setProperty('--ga', CFG.glass / 100); R.setProperty('--tz', CFG.textSize / 100); document.body.classList.toggle('nochibi', !CFG.chibi); document.body.classList.toggle('nobuddy', !CFG.buddy); if (BOOK.length > 14) list.classList.add('many');
-    list.style.setProperty('--rows', Math.max(7, Math.ceil(BOOK.length / 2))); for (const v of $('#bg').children) src(v, SITE.chapterBg.video, SITE.chapterBg.poster); if (SITE.outro.on) outro.querySelectorAll('video').forEach(v => src(v, SITE.outro.video, SITE.outro.poster)); else outro.querySelectorAll('video').forEach(v => { v.hidden = true; }); }
+    list.style.setProperty('--rows', Math.max(7, Math.ceil(BOOK.length / 2))); if (SITE.outro.on) outro.querySelectorAll('video').forEach(v => src(v, SITE.outro.video, SITE.outro.poster)); else outro.querySelectorAll('video').forEach(v => { v.hidden = true; }); }
   BOOK.forEach((c, i) => { const b = document.createElement('button'); b.className = 'ch'; b.style.setProperty('--d', i * 45 + 'ms'); b.innerHTML = `<span class="no">${bn(i + 1)}</span><span class="nm"><b>${esc(c.n)}</b>${c.en ? `<small lang="en">${esc(c.en)}</small>` : ''}</span>`; b.onclick = () => enter(i, b); b.onpointerenter = () => fol.s.feel('happy', .9); list.append(b); });
   /* থিম: প্রথমটা ডিফল্ট। যেটা চলছে সেটা বাদে বাকি দুটো উপরে দেখা যায়। */
   const THEME = SITE.themes.filter(t => t.video); let th = 0, own = null, sound = CFG.sound !== false && !draft, held = false;
@@ -72,7 +73,7 @@
     V: [...el.querySelectorAll('video')], n: 0, on: false,
     load() { if (!calm) this.V.forEach(v => v.preload = 'auto'); },
     roll(v) { v.currentTime = 0; v.muted = !voice || !sound; v.play().catch(e => { if (e.name === 'NotAllowedError' && !v.muted) { hush(v); v.play().catch(() => { }); } }); },
-    play() { if (calm || this.on) return; this.on = true; this.V.forEach((v, i) => { v.style.zIndex = i === this.n ? 1 : 0; }); this.roll(this.V[this.n]); },
+    play() { if (calm || this.on || this.off) return; this.on = true; this.V.forEach((v, i) => { v.style.zIndex = i === this.n ? 1 : 0; }); this.roll(this.V[this.n]); },
     stop() { this.on = false; this.V.forEach(v => v.pause()); },
     frame() { if (!this.on) return; const a = this.V[this.n], b = this.V[1 - this.n]; if (!a.duration || a.currentTime < a.duration - .45) return; this.n = 1 - this.n; this.roll(b); b.style.zIndex = 1; a.style.zIndex = 0; b.animate([{ opacity: 0 }, { opacity: 1 }], 400); }
   });
@@ -80,12 +81,25 @@
 
   /* ---------- Drop yours: নিজের ভিডিও, প্রথম পাতা আর অধ্যায়ের জন্য আলাদা ---------- */
   const DROP = SITE.drop || {}, mine = new Mine({
-    clientId: (DROP.clientId || '').trim(), at: () => view === 'menu' ? 'menu' : 'chap', pic: w => w === 'menu' ? (THEME[th] || {}).thumb : SITE.chapterBg.poster,
+    clientId: (DROP.clientId || '').trim(), at: () => view === 'menu' ? 'menu' : 'chap', pic: w => w === 'menu' ? (THEME[th] || {}).thumb : (BGS[bi] || SITE.chapterBg).poster,
     use(w, u) {
       if (w === 'menu') { own = u ? { video: u, poster: '' } : null; return setTheme(th); }
-      const on = bg.on; bg.stop(); bg.n = 0; bg.V.forEach(v => { v.removeAttribute('poster'); src(v, u || SITE.chapterBg.video, u ? '' : SITE.chapterBg.poster); }); if (on) bg.play();
+      bgMine = u || ''; showBg();
     }
   }), mineUp = DROP.on === false || draft ? 0 : mine.start().catch(() => { });
+  /* অধ্যায়ের পেছনের ছবি/ভিডিও: বোতাম দিয়ে বেছে নেওয়া যায়, শেষবারেরটা মনে থাকে */
+  const BGS = [SITE.chapterBg, ...(SITE.chapterBgs || [])].filter(B => B && (B.video || B.poster));
+  function showBg() {
+    const B = BGS[bi] || {}, u = bgMine || B.video || '', img = $('#bg img'), box = $('#bg'); box.classList.toggle('tall', !bgMine && !!B.tall); box.style.setProperty('--fill', B.tall ? `url("${new URL(B.poster, location.href).href}")` : 'none'); bg.stop(); bg.n = 0; bg.off = !u;
+    img.hidden = !!u; if (u) img.removeAttribute('src'); else img.src = B.poster;
+    bg.V.forEach(v => { v.hidden = !u; v.removeAttribute('poster'); if (u) { if (v.getAttribute('src') !== u) src(v, u, bgMine ? '' : B.poster); } else if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); } });
+    document.querySelectorAll('#bgs button').forEach((b, i) => b.setAttribute('aria-pressed', i === bi && !bgMine));
+    if (view === 'chapter' && u) bg.play();
+  }
+  BGS.forEach((B, i) => { const b = document.createElement('button'), m = new Image(); b.type = 'button'; b.title = B.title || 'আসল ছবি'; b.setAttribute('aria-label', 'পেছনের ছবি: ' + b.title); m.alt = ''; m.src = B.thumb || B.poster || ''; b.append(m);
+    b.onclick = () => { if (bgMine) mine.pick('', 'chap'); bi = i; bgMine = ''; showBg(); try { localStorage.setItem('sai-bg', B.video || B.poster); } catch (e) { } }; $('#bgs').append(b); });
+  $('#bgs').hidden = BGS.length < 2;
+  { let k = -1; try { const v = localStorage.getItem('sai-bg'); k = BGS.findIndex(B => (B.video || B.poster) === v); } catch (e) { } bi = k > 0 ? k : 0; showBg(); }
   document.querySelectorAll('.yours').forEach(b => { b.hidden = DROP.on === false; b.onclick = () => mine.open(); });
 
   /* ---------- রং ধুয়ে পরের পাতা ----------

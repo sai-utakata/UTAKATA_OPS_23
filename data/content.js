@@ -85,8 +85,16 @@ window.SITE = {
  },
  "chapterBg": {
   "video": "media/chapter.mp4",
-  "poster": "media/chapter.jpg"
+  "poster": "media/chapter.jpg",
+  "thumb": "media/tbg1.jpg"
  },
+ "chapterBgs": [
+  {"title":"কর্টিসল মিটার","video":"media/theme10.mp4","poster":"media/theme10.jpg","thumb":"media/tbg2.jpg","tall":true},
+  {"title":"নীল চুলের মেয়ে","video":"media/bg3.mp4","poster":"media/bg3.jpg","thumb":"media/tbg3.jpg","tall":true},
+  {"title":"নেজুকো","video":"media/bg4.mp4","poster":"media/bg4.jpg","thumb":"media/tbg4.jpg","tall":true},
+  {"title":"সাদা শিয়াল মেয়ে","poster":"media/bg5.jpg","thumb":"media/tbg5.jpg","tall":true},
+  {"title":"ঘুমন্ত বিড়াল মেয়ে","poster":"media/bg6.jpg","thumb":"media/tbg6.jpg","tall":true}
+ ],
  "outro": {
   "on": true,
   "video": "media/outro.mp4",

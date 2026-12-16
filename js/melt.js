@@ -42,11 +42,11 @@ void main(){
     const k = DPR(), W = document.documentElement.clientWidth, H = innerHeight, x = cv.getContext('2d', { willReadFrequently: true }); cv.width = Math.round(W * k); cv.height = Math.round(H * k);
     x.setTransform(k, 0, 0, k, 0, 0); x.fillStyle = getComputedStyle(document.documentElement).backgroundColor; x.fillRect(0, 0, W, H);
     const seen = r => r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < H && r.right > 0 && r.left < W, shown = e => !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
-    const fit = (im, w, h, r, pos) => { const s = Math.max(r.width / w, r.height / h), p = pos.split(' ').map(v => parseFloat(v) / 100); x.save(); x.beginPath(); x.rect(r.left, r.top, r.width, r.height); x.clip(); x.drawImage(im, r.left + (r.width - w * s) * p[0], r.top + (r.height - h * s) * p[1], w * s, h * s); x.restore(); };
+    const fit = (im, w, h, r, pos, how) => { const s = (how === 'contain' ? Math.min : Math.max)(r.width / w, r.height / h), p = pos.split(' ').map(v => parseFloat(v) / 100); x.save(); x.beginPath(); x.rect(r.left, r.top, r.width, r.height); x.clip(); x.drawImage(im, r.left + (r.width - w * s) * p[0], r.top + (r.height - h * s) * p[1], w * s, h * s); x.restore(); };
     let ok = true;
     for (const root of roots) {
       const E = []; (function walk(e) { const r = e.getBoundingClientRect(); if (e !== root && e.matches('.card, .own') && !seen(r)) return; if (seen(r) && shown(e)) E.push(e); for (const c of e.children) walk(c); })(root); /* পর্দার বাইরের কার্ডের ভেতরে ঢোকে না */
-      const vids = E.filter(e => e.tagName === 'VIDEO').sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
+      const vids = E.filter(e => e.tagName === 'VIDEO' || e.tagName === 'IMG' && e.parentElement.id === 'bg').sort((a, b) => (+a.style.zIndex || 0) - (+b.style.zIndex || 0));
       const box = e => {
         const r = e.getBoundingClientRect(), s = getComputedStyle(e), q = Math.min(parseFloat(s.borderTopLeftRadius) * (s.borderTopLeftRadius.endsWith('%') ? r.width / 100 : 1) || 0, r.width / 2, r.height / 2), g = /^linear-gradient\((rgba?\([^)]+\))/.exec(s.backgroundImage), u = bgUrl(s.backgroundImage);
         x.beginPath(); x.roundRect(r.left, r.top, r.width, r.height, q); x.fillStyle = s.backgroundColor; x.fill(); if (g) { x.fillStyle = g[1]; x.fill(); }
@@ -55,8 +55,8 @@ void main(){
         if (e.tagName === 'LI') { x.fillStyle = '#B9E08F'; x.beginPath(); x.roundRect(r.left + 3, r.top + parseFloat(s.fontSize) * .62, 11, 11, [12, 1, 12, 1]); x.fill(); }
       };
       box(root);
-      for (const v of vids) { const im = safe ? still[v.getAttribute('src')] : v; if (im && (im.naturalWidth || v.readyState > 1)) fit(im, im.naturalWidth || v.videoWidth, im.naturalHeight || v.videoHeight, v.getBoundingClientRect(), getComputedStyle(v).objectPosition); else if (safe) ok = false; }
-      for (const e of E) { if (e === root || e.tagName === 'VIDEO' || e.ownerSVGElement) continue; box(e); if (e.tagName === 'CANVAS' && e.width && e.height || !safe && e.tagName === 'IMG' && e.naturalWidth) { const r = e.getBoundingClientRect(); x.drawImage(e, r.left, r.top, r.width, r.height); } }
+      for (const v of vids) { const im = safe ? still[v.getAttribute('src')] : v; if (im && (im.naturalWidth || v.readyState > 1)) fit(im, im.naturalWidth || v.videoWidth, im.naturalHeight || v.videoHeight, v.getBoundingClientRect(), getComputedStyle(v).objectPosition, getComputedStyle(v).objectFit); else if (safe) ok = false; }
+      for (const e of E) { if (e === root || vids.includes(e) || e.ownerSVGElement) continue; box(e); if (e.tagName === 'CANVAS' && e.width && e.height || !safe && e.tagName === 'IMG' && e.naturalWidth) { const r = e.getBoundingClientRect(); x.drawImage(e, r.left, r.top, r.width, r.height); } }
       const R = document.createRange(); let last = null, s, up, dn, size;
       x.textBaseline = 'alphabetic';
       for (const p of E) for (const n of p.childNodes) {
