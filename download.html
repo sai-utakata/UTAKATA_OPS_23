@@ -65,7 +65,19 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
   .dots { -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 60%); mask-image: linear-gradient(180deg, #000 0%, transparent 60%); }
   main { width: min(640px, calc(100vw - 32px)); margin: 0 auto; padding-bottom: min(100vw, 520px); }
 }
-@media (max-width: 620px) { .cards { grid-template-columns: 1fr; gap: 20px; } .card { min-height: 330px; } .card.me { order: -1; } }
+/* মোবাইল: দুটো কার্ড পাশাপাশি, মাঝারি মাপে, যাতে পেছনের মেয়েটা মাথা পর্যন্ত খোলা দেখা যায় */
+@media (max-width: 620px) {
+  main { padding-top: 14px; }
+  h1 { margin: 10px 0 14px; font-size: clamp(46px, 13vw, 60px); }
+  .cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { min-height: 0; aspect-ratio: 3 / 4.1; padding: 12px 10px 10px; gap: 5px; border-radius: 18px; border-width: 2.5px; }
+  .card.me { order: -1; transform: none; box-shadow: 0 0 0 4px rgba(255, 228, 92, .35), 0 12px 28px rgba(46, 34, 54, .28); }
+  .tag { top: 9px; left: 9px; font-size: 11.5px; padding: 5px 8px 4px; border-radius: 9px; }
+  .os { gap: 6px; } .os svg { width: clamp(18px, 5.4vw, 22px); height: clamp(18px, 5.4vw, 22px); } .os h2 { font-size: clamp(16px, 4.9vw, 20px); }
+  .btn { font-size: clamp(11.5px, 3.4vw, 14px); white-space: nowrap; padding: 10px 4px 8px; border-radius: 20px; margin-top: 2px; }
+  .alt { font-size: clamp(10.5px, 2.9vw, 11.5px); line-height: 1.35; }
+  .help, .other { font-size: 14.5px; padding: 14px 16px; }
+}
 @media (prefers-reduced-motion: reduce) { .card::before, .btn, .card { transition: none; } }
 </style>
 </head>
@@ -93,17 +105,13 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
 
   <p class="other" id="other" hidden>তোমার ডিভাইসের (<b>iPhone / Mac</b>) জন্য এখনো আলাদা অ্যাপ নেই। সাইটটা ব্রাউজারেই পুরোপুরি চলে, চাইলে "Add to Home Screen" করে রাখতে পারো।</p>
 
-  <div class="help windows-help" id="winhelp">
-    <div data-w="start"><b>Windows-এ সবচেয়ে সহজ পথ:</b>
-      <ol><li><b>Windows অ্যাপ নামাও</b> চাপলে Chrome/Edge নিজেই ছোট একটা বাক্স দেখাবে, <b>Install</b> চাপো।</li><li>ব্যস! কোনো ফাইল নামাতে হয় না, তাই কোনো "Suspicious" সতর্কতাও আসে না। Start মেনু আর ডেস্কটপে <b>Sai Utakata</b> আইকন চলে আসবে।</li></ol></div>
-    <div data-w="done" hidden><b>ইনস্টল হয়ে গেছে! 🎉</b><br>Start মেনু বা ডেস্কটপে <b>Sai Utakata</b> আইকন থেকে খোলো, আলাদা অ্যাপের মতো নিজের জানালায় চলবে।</div>
+  <div class="help windows-help" id="winhelp" hidden>
+    <div data-w="done"><b>ইনস্টল হয়ে গেছে! 🎉</b><br>Start মেনু বা ডেস্কটপে <b>Sai Utakata</b> আইকন থেকে খোলো, আলাদা অ্যাপের মতো নিজের জানালায় চলবে।</div>
     <div data-w="how" hidden><b>Chrome বা Edge দিয়ে ইনস্টল করো:</b>
       <ol><li>উপরের ঠিকানার ঘরের ডান পাশে <b>⊕ / 🖥 (Install)</b> আইকনটা চাপো, অথবা <b>⋮ → Cast, save and share → Install page as app</b>।</li><li><b>Install</b> চাপো।</li><li>"Open in app" দেখালে বুঝবে আগে থেকেই ইনস্টল করা আছে।</li></ol>
       <small>ফাইল (.zip) নামালে: zip-টা খুলে (Extract) ভেতরের <b>SaiUtakata.exe</b> চালাও। নীল পর্দা এলে <b>More info → Run anyway</b>।</small></div>
   </div>
   <div class="help android-help" id="andhelp" hidden>
-    <div data-s="start"><b>Android-এ প্রথমবার ইনস্টল করার সময়:</b>
-      <ol><li>নামানো <b>SaiUtakata.apk</b> ফাইলে চাপো (নোটিফিকেশন বা Downloads থেকে)।</li><li>"অচেনা অ্যাপ ইনস্টল করা যাবে না" ধরনের লেখা এলে <b>Settings</b> চেপে <b>Allow from this source</b> চালু করো, তারপর ফিরে এসো।</li><li><b>Install</b> চাপো। Play Protect সতর্ক করলে <b>More details → Install anyway</b> চাপো, অ্যাপটা Play Store-এর না বলে এমন দেখায়।</li></ol></div>
     <div data-s="done" hidden><b>ইনস্টল হয়ে গেছে! 🎉</b><br>হোম স্ক্রিনে <b>Sai Utakata</b> আইকনটা খোঁজো, ওখান থেকে খুললে অ্যাপের মতো পুরো পর্দায় চলবে।</div>
     <div data-s="how" hidden><b>Chrome-এর মেনু থেকে ইনস্টল করো:</b>
       <ol><li>উপরে ডান কোণের <b>⋮</b> (তিন ফোঁটা) চাপো।</li><li><b>Install app</b> বা <b>Add to Home screen</b> চাপো, তারপর <b>Install</b>।</li><li>মেনুতে "Open app" দেখালে বুঝবে আগে থেকেই ইনস্টল করা আছে, হোম স্ক্রিনে আইকনটা খোঁজো।</li></ol>
@@ -118,15 +126,13 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
   if (k === 'other') { document.getElementById('other').hidden = false; return; }
   if (!k) return;
   var c = document.querySelector('.card.' + k); c.classList.add('me'); c.querySelector('.tag').hidden = false;
-  if (k === 'android') { document.querySelector('.windows-help').hidden = true; show('start'); }
 })();
 /* Android-এর দ্বিতীয় পথ: Chrome-এর নিজের "Install app" (সাইটটাই অ্যাপ হয়ে যায়, তাই Google সাইন-ইন সহ সব চলে, আর সাইট বদলালে অ্যাপও নিজে বদলায়) */
 var ask = null, isAnd = /android/i.test(navigator.userAgent || '');
 function show(s) { var h = document.getElementById('andhelp'); h.hidden = false; [].forEach.call(h.children, function (d) { d.hidden = d.getAttribute('data-s') !== s; }); return h; }
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; });
-addEventListener('appinstalled', function () { if (isAnd) show('done'); else wshow('done'); });
+addEventListener('appinstalled', function () { if (isAnd) show('done').scrollIntoView({ behavior: 'smooth', block: 'center' }); else wshow('done'); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
-document.getElementById('getapk').addEventListener('click', function () { show('start').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 document.getElementById('getand').onclick = function () {
   var h;
   if (!isAnd) h = show('pc');
