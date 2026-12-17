@@ -46,11 +46,12 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
       this.el.style.translate = `${this.x.toFixed(1)}px ${y.toFixed(1)}px`;
     }
   };
-  /* অধ্যায় শেষের পাতায় এলে কোণে সেই মেয়েটা "Scroll down" দেখায়; নিচে নামলেও থাকে, শুধু একটু লাফায় */
+  /* লেখার শেষে আর প্রথম আউটরোতে কোণে সেই মেয়েটা "Scroll down" দেখায়; শুধু একটু লাফায় */
   const more = {
     el: $('#more'), s: null, t: 0,
     frame(dt) {
-      const on = view === 'chapter' && !trip && !chap.hidden && outro.getBoundingClientRect().top < innerHeight * .55; if (this.el.hidden === on) this.el.hidden = !on; if (!on) return;
+      const L = notes.lastElementChild, last = sigh.el.hidden ? outro : sigh.el; /* লেখার শেষ অংশ (প্রশ্ন) থেকে প্রথম আউটরো পর্যন্ত; একদম শেষ পাতায় আর না */
+      const on = view === 'chapter' && !trip && !chap.hidden && !!L && L.getBoundingClientRect().bottom < innerHeight + 4 && last.getBoundingClientRect().top > innerHeight * .5; if (this.el.hidden === on) this.el.hidden = !on; if (!on) return;
       const c = $('canvas', this.el); if (!this.s) { this.s = new Cast.Buddy(c, 6); this.w = 0; } if (this.w !== c.clientWidth) { this.w = c.clientWidth; this.s.size(c.clientWidth, c.clientHeight); }
       this.s.frame(dt); if (calm) return; const was = this.t % 1.7; this.t += dt; const u = this.t % 1.7; if (u < was) this.s.feel('happy', 1.1);
       const y = u < .55 ? -Math.sin(Math.PI * u / .55) * (mob() ? 11 : 17) : 0; this.el.style.translate = `0 ${y.toFixed(1)}px`;
