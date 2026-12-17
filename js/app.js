@@ -63,6 +63,8 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   };
   const setTheme = i => { th = i; const T = now(); if (!T) { $('#themes').innerHTML = ''; return; } const p = T.pos || [50, 50]; menu.classList.toggle('tall', !!T.tall); $('#filmbg').style.backgroundImage = T.tall ? `url("${T.poster}")` : ''; /* লম্বা (মোবাইলে তোলা) ভিডিও পুরোটা দেখায়, পাশে তারই ঝাপসা রং */ menu.style.setProperty('--px', p[0] + '%'); menu.style.setProperty('--pm', p[1] + '%'); [...$('#themes').children].forEach((b, j) => b.hidden = !own && j === i); if (film.getAttribute('src') !== T.video) { const first = !film.getAttribute('src'); film.removeAttribute('poster'); src(film, T.video, T.poster); if (!first && view === 'menu') playFilm(); } sndUI(); };
   THEME.forEach((T, i) => { const b = document.createElement('button'), m = new Image(); b.title = T.title; b.setAttribute('aria-label', 'থিম: ' + T.title); m.alt = ''; m.src = T.thumb || T.poster || ''; b.append(m); b.onclick = () => { if (own) mine.pick('', 'menu'); setTheme(i); try { localStorage.setItem('sai-theme', T.video); } catch (e) { } }; $('#themes').append(b); });
+  /* অ্যাপের ভেতর থেকে খুললে (?app=win) "Download our app" বোতাম আর দেখায় না */
+  try { if (/[?&]app=/.test(location.search)) { localStorage.setItem('sai-app', '1'); history.replaceState(null, '', location.pathname + location.hash); } if (localStorage.getItem('sai-app')) $('#getapp').hidden = true; } catch (e) { }
   /* শেষবার যে থিম বেছেছিল, পরের বার সেটাই চলে (ব্রাউজারের ডেটা না মুছলে) */
   { let k = -1; try { const v = localStorage.getItem('sai-theme'); k = THEME.findIndex(T => T.video === v); } catch (e) { } setTheme(k > 0 ? k : 0); }
   /* অ্যাপ হিসেবে রাখার ব্যবস্থা (ব্রাউজারের নিজের ইনস্টল আইকন দিয়ে) */
