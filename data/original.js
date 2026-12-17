@@ -33,10 +33,10 @@ window.SITE = {
    "silent": true
   },
   {
-   "title": "গোলাপি চুলের মেয়ে",
-   "video": "media/theme3.mp4",
-   "poster": "media/theme3.jpg",
-   "thumb": "media/thumb3.jpg",
+   "title": "লাল জামার নাচ",
+   "video": "media/theme13.mp4",
+   "poster": "media/theme13.jpg",
+   "thumb": "media/thumb13.jpg",
    "pos": [
     50,
     50
