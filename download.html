@@ -77,6 +77,7 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
   .btn { font-size: clamp(11.5px, 3.4vw, 14px); white-space: nowrap; padding: 10px 4px 8px; border-radius: 20px; margin-top: 2px; }
   .alt { font-size: clamp(10.5px, 2.9vw, 11.5px); line-height: 1.35; }
   .help, .other { font-size: 14.5px; padding: 14px 16px; }
+  #winhelp:has(> [data-w="start"]:not([hidden])) { display: none; } /* মোবাইলে আগে থেকে নির্দেশনা দেখায় না */
 }
 @media (prefers-reduced-motion: reduce) { .card::before, .btn, .card { transition: none; } }
 </style>
@@ -105,8 +106,10 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
 
   <p class="other" id="other" hidden>তোমার ডিভাইসের (<b>iPhone / Mac</b>) জন্য এখনো আলাদা অ্যাপ নেই। সাইটটা ব্রাউজারেই পুরোপুরি চলে, চাইলে "Add to Home Screen" করে রাখতে পারো।</p>
 
-  <div class="help windows-help" id="winhelp" hidden>
-    <div data-w="done"><b>ইনস্টল হয়ে গেছে! 🎉</b><br>Start মেনু বা ডেস্কটপে <b>Sai Utakata</b> আইকন থেকে খোলো, আলাদা অ্যাপের মতো নিজের জানালায় চলবে।</div>
+  <div class="help windows-help" id="winhelp">
+    <div data-w="start"><b>Windows-এ সবচেয়ে সহজ পথ:</b>
+      <ol><li><b>Windows অ্যাপ নামাও</b> চাপলে Chrome/Edge নিজেই ছোট একটা বাক্স দেখাবে, <b>Install</b> চাপো।</li><li>ব্যস! কোনো ফাইল নামাতে হয় না, তাই কোনো "Suspicious" সতর্কতাও আসে না। Start মেনু আর ডেস্কটপে <b>Sai Utakata</b> আইকন চলে আসবে।</li></ol></div>
+    <div data-w="done" hidden><b>ইনস্টল হয়ে গেছে! 🎉</b><br>Start মেনু বা ডেস্কটপে <b>Sai Utakata</b> আইকন থেকে খোলো, আলাদা অ্যাপের মতো নিজের জানালায় চলবে।</div>
     <div data-w="how" hidden><b>Chrome বা Edge দিয়ে ইনস্টল করো:</b>
       <ol><li>উপরের ঠিকানার ঘরের ডান পাশে <b>⊕ / 🖥 (Install)</b> আইকনটা চাপো, অথবা <b>⋮ → Cast, save and share → Install page as app</b>।</li><li><b>Install</b> চাপো।</li><li>"Open in app" দেখালে বুঝবে আগে থেকেই ইনস্টল করা আছে।</li></ol>
       <small>ফাইল (.zip) নামালে: zip-টা খুলে (Extract) ভেতরের <b>SaiUtakata.exe</b> চালাও। নীল পর্দা এলে <b>More info → Run anyway</b>।</small></div>
@@ -123,6 +126,7 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
 (function () {
   var ua = navigator.userAgent || '', p = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
   var k = /android/i.test(ua) ? 'android' : /win/i.test(p) || /windows/i.test(ua) ? 'windows' : /iphone|ipad|ipod|mac/i.test(ua + p) ? 'other' : '';
+  if (k === 'android') document.getElementById('winhelp').hidden = true;
   if (k === 'other') { document.getElementById('other').hidden = false; return; }
   if (!k) return;
   var c = document.querySelector('.card.' + k); c.classList.add('me'); c.querySelector('.tag').hidden = false;
