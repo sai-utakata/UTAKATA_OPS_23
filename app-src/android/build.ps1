@@ -36,6 +36,6 @@ if (-not (Test-Path $ks)) {
 }
 New-Item -ItemType Directory -Force "$root\download" | Out-Null
 $out = "$root\download\SaiUtakata.apk"
-Run "$bt\apksigner.bat" sign --ks $ks --ks-key-alias sai --ks-pass "file:$pf" --out $out "$b\aligned.apk"
+Run "$bt\apksigner.bat" sign --ks $ks --ks-key-alias sai --ks-pass "file:$pf" --v4-signing-enabled false --out $out "$b\aligned.apk"
 Run "$bt\apksigner.bat" verify $out
 "built $out ($((Get-Item $out).Length) bytes)"
