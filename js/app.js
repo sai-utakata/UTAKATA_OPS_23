@@ -46,6 +46,16 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
       this.el.style.translate = `${this.x.toFixed(1)}px ${y.toFixed(1)}px`;
     }
   };
+  /* অধ্যায় শেষের পাতায় এলে কোণে সেই মেয়েটা "Scroll down" দেখায়; নিচে নামলেও থাকে, শুধু একটু লাফায় */
+  const more = {
+    el: $('#more'), s: null, t: 0,
+    frame(dt) {
+      const on = view === 'chapter' && !trip && !chap.hidden && outro.getBoundingClientRect().top < innerHeight * .55; if (this.el.hidden === on) this.el.hidden = !on; if (!on) return;
+      const c = $('canvas', this.el); if (!this.s) { this.s = new Cast.Buddy(c, 6); this.w = 0; } if (this.w !== c.clientWidth) { this.w = c.clientWidth; this.s.size(c.clientWidth, c.clientHeight); }
+      this.s.frame(dt); if (calm) return; const was = this.t % 1.7; this.t += dt; const u = this.t % 1.7; if (u < was) this.s.feel('happy', 1.1);
+      const y = u < .55 ? -Math.sin(Math.PI * u / .55) * (mob() ? 11 : 17) : 0; this.el.style.translate = `0 ${y.toFixed(1)}px`;
+    }
+  };
   const playFilm = async () => {
     if (!now()) return film.pause(); film.muted = !sound; held = false;
     try { await film.play(); } catch (e) { /* শব্দ ছাড়াও আটকে দিলে (ব্যাটারি সেভার, লো পাওয়ার মোড) প্রথম ছোঁয়াতেই চলবে: unlock দেখো */ if (e.name === 'NotAllowedError') { hush(film); film.play().catch(() => { }); } } sndUI();
@@ -241,7 +251,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   let lw = 0; function resize() { fx.width = innerWidth; fx.height = innerHeight; if (view === 'chapter' && fol.s) { boards.forEach(b => b.size()); fitEq(); } }
   addEventListener('resize', () => { if (trip) fitClip(trip); if (innerWidth === lw && mob()) return; lw = innerWidth; resize(); fol.size(); });
   let last = performance.now(), tick = 0;
-  function step(dt) { hint.frame(dt); if (trip) return; tick++; fxFrame(dt); fol.frame(dt); if (view === 'chapter') { if (!melt.busy) boards.forEach(b => b.vis && b.frame(dt)); end.frame(); bg.frame(); sigh.frame(dt); } }
+  function step(dt) { hint.frame(dt); more.frame(dt); if (trip) return; tick++; fxFrame(dt); fol.frame(dt); if (view === 'chapter') { if (!melt.busy) boards.forEach(b => b.vis && b.frame(dt)); end.frame(); bg.frame(); sigh.frame(dt); } }
   function loop(T) { const dt = cl((T - last) / 1000, 0, .05); last = T; step(dt); requestAnimationFrame(loop); }
   const start = () => {
     lw = innerWidth; hint.ready = true; hint.show(); hint.make(); ['pointerdown', 'keydown'].forEach(n => addEventListener(n, e => { if (hint.on && hint.real(e)) hint.bye(); }, true)); fol.s = new Chibi($('#fol'), 97); fol.size(); const R = document.documentElement.style; R.setProperty('--g1', Chibi.pic('joy', 'happy', 520, 560, 250)); R.setProperty('--g2', Puppet.face('half', 'smile', 262, 290, 225));
