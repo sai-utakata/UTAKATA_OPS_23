@@ -48,7 +48,7 @@
   let bud = null, bt = 0, last = 0, gone = false;
   const finish = () => { if (gone) return; gone = true; ov.pause(); go.classList.add('out'); done(); setTimeout(() => { go.remove(); cancelAnimationFrame(raf); }, 600); };
   const pick = s => {
-    if (Gate.clicked) return; Gate.clicked = true; apply(s); try { sessionStorage.setItem('sai-subj', s); } catch (e) { }
+    if (Gate.clicked) return; Gate.clicked = true; apply(s); history.pushState(null, '', s === 'chem' ? '#/c/' : '#/'); /* ব্রাউজারের Back চাপলে আবার প্রথম পাতায় */ addEventListener('popstate', () => { if (location.hash.length < 2) location.reload(); }); try { sessionStorage.setItem('sai-subj', s); } catch (e) { }
     (s === 'chem' ? R : L).classList.add('chosen'); gate.classList.add('leave'); gv.pause(); gate.hidden = true; document.documentElement.classList.remove('gated');
     if (calm) return finish();
     go.hidden = false; ov.muted = !want; ov.currentTime = 0; ov.play().catch(() => { ov.muted = true; ov.play().catch(finish); }); ov.onended = finish; ov.onerror = finish;
