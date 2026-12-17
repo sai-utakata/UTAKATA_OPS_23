@@ -48,7 +48,8 @@ h1 { margin: 22px 0 26px; font: 400 clamp(54px, 9vw, 84px)/1.05 'Great Vibes', c
 .btn { margin-top: 6px; display: block; text-align: center; text-decoration: none; font: 800 18px/1.3 var(--label); padding: 13px 18px 10px; border-radius: 26px; background: #fff; color: #1E1630; transition: background .2s, transform .2s; }
 .btn:hover { background: var(--sun); transform: translateY(-1px); }
 .me .btn { background: var(--sun); } .me .btn:hover { background: #fff; }
-button.btn { width: 100%; border: 0; cursor: pointer; }
+.alt { display: block; width: 100%; margin-top: 2px; border: 0; background: none; cursor: pointer; font: 600 13.5px/1.4 'Hind Siliguri', sans-serif; color: #E9E4F5; text-decoration: underline; text-underline-offset: 3px; text-shadow: 0 1px 6px rgba(0, 0, 0, .7); }
+.alt:hover { color: var(--sun); }
 .btn.off { background: rgba(255, 255, 255, .16); color: #DAD3EC; cursor: default; border: 1.5px dashed rgba(255, 255, 255, .4); transform: none; }
 .size { font-size: 13px; color: #C9C1DD; text-align: center; }
 
@@ -84,7 +85,8 @@ button.btn { width: 100%; border: 0; cursor: pointer; }
     <section class="card android" aria-labelledby="ah">
       <span class="tag" hidden>তোমার জন্য এটা ✨</span>
       <div class="os"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.5 19.4 6.4a.4.4 0 0 0-.7-.4l-1.8 3.1a11 11 0 0 0-9.8 0L5.3 6a.4.4 0 0 0-.7.4l1.8 3.1A10.4 10.4 0 0 0 1 18h22a10.4 10.4 0 0 0-5.4-8.5zM7 15.3a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2zm10 0a1.1 1.1 0 1 1 0-2.2 1.1 1.1 0 0 1 0 2.2z"/></svg><h2 id="ah">Android</h2></div>
-      <button class="btn" id="getand" type="button">Android অ্যাপ নামাও</button>
+      <a class="btn" id="getapk" href="download/SaiUtakata.apk" download="SaiUtakata.apk" type="application/vnd.android.package-archive">Android অ্যাপ নামাও</a>
+      <button class="alt" id="getand" type="button">অথবা ফাইল ছাড়া Chrome দিয়ে ইনস্টল করো</button>
     </section>
   </div>
 
@@ -99,8 +101,9 @@ button.btn { width: 100%; border: 0; cursor: pointer; }
     </ol>
   </div>
   <div class="help android-help" id="andhelp" hidden>
-    <div data-s="start"><b>Android-এ ইনস্টল করা খুব সহজ:</b>
-      <ol><li><b>Android অ্যাপ নামাও</b> চাপো।</li><li>Chrome জিজ্ঞেস করবে, <b>Install</b> চাপো।</li><li>কয়েক সেকেন্ডে হোম স্ক্রিনে <b>Sai Utakata</b> আইকন বসে যাবে। কোনো ফাইল নামাতে হয় না, কোনো সতর্কবার্তাও আসে না।</li></ol></div>
+    <div data-s="start"><b>Android-এ প্রথমবার ইনস্টল করার সময়:</b>
+      <ol><li>নামানো <b>SaiUtakata.apk</b> ফাইলে চাপো (নোটিফিকেশন বা Downloads থেকে)।</li><li>"অচেনা অ্যাপ ইনস্টল করা যাবে না" ধরনের লেখা এলে <b>Settings</b> চেপে <b>Allow from this source</b> চালু করো, তারপর ফিরে এসো।</li><li><b>Install</b> চাপো। Play Protect সতর্ক করলে <b>More details → Install anyway</b> চাপো, অ্যাপটা Play Store-এর না বলে এমন দেখায়।</li></ol>
+      <small>অ্যাপটা ফোনের Chrome দিয়ে চলে, তাই ফোনে Chrome থাকা ভালো। ফাইলটা WhatsApp বা ShareIt দিয়ে বন্ধুকেও পাঠাতে পারো।</small></div>
     <div data-s="done" hidden><b>ইনস্টল হয়ে গেছে! 🎉</b><br>হোম স্ক্রিনে <b>Sai Utakata</b> আইকনটা খোঁজো, ওখান থেকে খুললে অ্যাপের মতো পুরো পর্দায় চলবে।</div>
     <div data-s="how" hidden><b>Chrome-এর মেনু থেকে ইনস্টল করো:</b>
       <ol><li>উপরে ডান কোণের <b>⋮</b> (তিন ফোঁটা) চাপো।</li><li><b>Install app</b> বা <b>Add to Home screen</b> চাপো, তারপর <b>Install</b>।</li><li>মেনুতে "Open app" দেখালে বুঝবে আগে থেকেই ইনস্টল করা আছে, হোম স্ক্রিনে আইকনটা খোঁজো।</li></ol>
@@ -117,12 +120,13 @@ button.btn { width: 100%; border: 0; cursor: pointer; }
   var c = document.querySelector('.card.' + k); c.classList.add('me'); c.querySelector('.tag').hidden = false;
   if (k === 'android') { document.querySelector('.windows-help').hidden = true; show('start'); }
 })();
-/* Android: Chrome-এর নিজের "Install app" (সাইটটাই অ্যাপ হয়ে যায়, তাই Google সাইন-ইন সহ সব চলে, আর সাইট বদলালে অ্যাপও নিজে বদলায়) */
+/* Android-এর দ্বিতীয় পথ: Chrome-এর নিজের "Install app" (সাইটটাই অ্যাপ হয়ে যায়, তাই Google সাইন-ইন সহ সব চলে, আর সাইট বদলালে অ্যাপও নিজে বদলায়) */
 var ask = null, isAnd = /android/i.test(navigator.userAgent || '');
 function show(s) { var h = document.getElementById('andhelp'); h.hidden = false; [].forEach.call(h.children, function (d) { d.hidden = d.getAttribute('data-s') !== s; }); return h; }
 addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; });
 addEventListener('appinstalled', function () { if (isAnd) show('done'); });
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(function () { });
+document.getElementById('getapk').addEventListener('click', function () { show('start').scrollIntoView({ behavior: 'smooth', block: 'center' }); });
 document.getElementById('getand').onclick = function () {
   var h;
   if (!isAnd) h = show('pc');

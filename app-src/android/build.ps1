@@ -1,4 +1,5 @@
 # Android অ্যাপ বানায়: physics-world\download\SaiUtakata.apk  (Gradle ছাড়া, সরাসরি Android SDK-র টুল দিয়ে)
+# Chrome-এর Custom Tabs অংশ: libs\customtabs-aidl.jar (androidx.browser 1.10.0 থেকে নেওয়া)
 # লাগে: C:\Android\Sdk (platforms\android-36, build-tools\36.1.0), Java 17+, Python
 # চালাও:  powershell -ExecutionPolicy Bypass -File app-src\android\build.ps1
 # সই করার চাবি: C:\Android\keys\saiutakata.jks  (প্রথমবার নিজে বানায়। এটা হারালে পরের আপডেট পুরোনো অ্যাপের ওপর বসবে না, তাই কপি রেখে দিও)
@@ -18,9 +19,9 @@ Run "$bt\aapt2.exe" link -o "$b\base.apk" -I $jar --manifest "$here\AndroidManif
 
 # ২. কোড
 $src = @(Get-ChildItem -Recurse "$here\src", "$b\gen" -Filter *.java | ForEach-Object FullName)
-Run javac -encoding UTF-8 -source 11 -target 11 '-Xlint:-options' -classpath $jar -d "$b\classes" @src
+Run javac -encoding UTF-8 -source 11 -target 11 '-Xlint:-options' -classpath "$jar;$here\libs\customtabs-aidl.jar" -d "$b\classes" @src
 $cls = @(Get-ChildItem -Recurse "$b\classes" -Filter *.class | ForEach-Object FullName)
-Run "$bt\d8.bat" --release --min-api 24 --lib $jar --output "$b\dex" @cls
+Run "$bt\d8.bat" --release --min-api 24 --lib $jar --output "$b\dex" @cls "$here\libs\customtabs-aidl.jar"
 
 # ৩. জোড়া লাগানো, সাজানো, সই
 Copy-Item "$b\base.apk" "$b\unsigned.apk"

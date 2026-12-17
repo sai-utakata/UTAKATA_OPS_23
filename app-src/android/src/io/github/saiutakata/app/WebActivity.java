@@ -1,6 +1,6 @@
 package io.github.saiutakata.app;
 
-// Sai Utakata অ্যাপ: লাইভ সাইটটা পুরো পর্দায় খোলে। সাইট বদলালে অ্যাপেও নিজে থেকে নতুনটা আসে।
+// ফোনে Chrome বা অন্য কোনো Custom Tabs ব্রাউজার না থাকলে এই জানালাতেই সাইট খোলে (এখানে Google সাইন-ইন চলে না)
 
 import android.app.Activity;
 import android.content.Intent;
@@ -20,7 +20,7 @@ import android.widget.FrameLayout;
 import android.window.OnBackInvokedCallback;
 import android.window.OnBackInvokedDispatcher;
 
-public class MainActivity extends Activity {
+public class WebActivity extends Activity {
     static final String HOME = "https://sai-utakata.github.io/UTAKATA_OPS_23/?app=android";
     static final String HOST = "sai-utakata.github.io";
     static final int PICK = 7;

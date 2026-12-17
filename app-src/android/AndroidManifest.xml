@@ -1,11 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Sai Utakata Android অ্যাপ: লাইভ সাইটটা অ্যাপের ভেতরে খোলে -->
+<!-- Sai Utakata Android অ্যাপ (TWA): আসল Chrome দিয়ে লাইভ সাইট খোলে -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="io.github.saiutakata.app"
-    android:versionCode="1"
-    android:versionName="1.0">
+    android:versionCode="2"
+    android:versionName="2.0">
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="36" />
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 11+: ফোনে কোন ব্রাউজার TWA চালাতে পারে খুঁজে দেখার অনুমতি -->
+    <queries>
+        <intent><action android:name="android.support.customtabs.action.CustomTabsService" /></intent>
+        <intent><action android:name="android.intent.action.VIEW" /><category android:name="android.intent.category.BROWSABLE" /><data android:scheme="https" /></intent>
+    </queries>
     <application
         android:label="Sai Utakata"
         android:icon="@mipmap/ic_launcher"
@@ -14,15 +19,20 @@
         android:hardwareAccelerated="true"
         android:allowBackup="true"
         android:supportsRtl="true">
+        <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
         <activity
-            android:name=".MainActivity"
+            android:name=".LauncherActivity"
             android:exported="true"
-            android:launchMode="singleTask"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".WebActivity"
+            android:exported="false"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|uiMode|density" />
     </application>
 </manifest>
