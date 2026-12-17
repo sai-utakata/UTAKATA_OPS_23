@@ -9,7 +9,7 @@
     else SITE.subject = 'phy';
     document.documentElement.dataset.subj = SITE.subject; window.Gate.subject = SITE.subject;
     /* সূচিপত্রের ওপরের বোতাম: অন্য বিষয়ে যেতে আবার প্রথম পাতায় */
-    const sw = $('#subj'); if (sw) { sw.textContent = '⇆ ' + (SITE.subject === 'chem' ? 'Physics' : 'Chemistry'); sw.title = 'বিষয় বদলাও'; sw.onclick = () => { location.href = location.pathname; }; }
+    const sw = $('#subj'); if (sw) { sw.innerHTML = '← <b>Physics</b> / <b>Chemistry</b>'; sw.title = 'আবার বিষয় বাছাইয়ের পাতায় যাও'; sw.setAttribute('aria-label', 'বিষয় বাছাইয়ের পাতায় ফিরে যাও'); sw.onclick = () => { location.href = location.pathname; }; }
   }
   window.Gate = { ready, subject: 'phy', clicked: false };
   const h = location.hash, draft = /[?&]draft/.test(location.search);
