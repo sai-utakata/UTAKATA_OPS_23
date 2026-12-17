@@ -1,11 +1,12 @@
-(function () {
+/* প্রথম পাতায় বিষয় বাছাই আর লোডিং ভিডিও শেষ হলে তবেই সূচিপত্র শুরু হয় (js/gate.js) */
+(window.Gate ? Gate.ready : Promise.resolve()).then(function () {
   /* অ্যাডমিন প্যানেলের পাশের নমুনায় সেভ না করা খসড়াটাই দেখায় */
   let draft = false; try { if (/[?&]draft/.test(location.search) && parent !== window && parent.DRAFT) { window.SITE = JSON.parse(JSON.stringify(parent.DRAFT)); draft = true; } } catch (e) { }
-  const SITE = window.SITE, CFG = SITE.site, BOOK = SITE.chapters, META = SITE.scenes, src = (e, f, poster) => { if (poster) e.poster = poster; if (f) e.src = f; };
+  const SITE = window.SITE, CHEM = SITE.subject === 'chem', HP = CHEM ? '#/c/' : '#/', HRE = CHEM ? /^#\/c\/(\d+)(?:\/(\d+))?/ : /^#\/(\d+)(?:\/(\d+))?/, CFG = SITE.site, BOOK = SITE.chapters, META = SITE.scenes, src = (e, f, poster) => { if (poster) e.poster = poster; if (f) e.src = f; };
   const $ = (s, e = document) => e.querySelector(s), bn = n => String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]), cl = (v, a, b) => Math.max(a, Math.min(b, v));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = ms => new Promise(r => setTimeout(r, ms)), SPEED = 1.35;
   const menu = $('#menu'), chap = $('#chapter'), film = $('#film'), list = $('#list'), notes = $('#notes'), outro = $('#outro'), mob = () => innerWidth < 900;
-  const store = { get() { try { return JSON.parse(localStorage.getItem('sai-read')) || {}; } catch (e) { return {}; } }, set(k) { try { const o = store.get(); o[k] = 1; localStorage.setItem('sai-read', JSON.stringify(o)); } catch (e) { } } };
+  const store = { get() { try { return JSON.parse(localStorage.getItem(CHEM ? 'sai-read-c' : 'sai-read')) || {}; } catch (e) { return {}; } }, set(k) { try { const o = store.get(); o[k] = 1; localStorage.setItem(CHEM ? 'sai-read-c' : 'sai-read', JSON.stringify(o)); } catch (e) { } } };
   const JOKE = SITE.jokes.length ? SITE.jokes : ['হুম।'], BYE = SITE.byes.length ? SITE.byes : ['অধ্যায় শেষ!'];
   let bi = 0, bgMine = '';
 let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: innerWidth / 2, y: innerHeight / 2, seen: false, t: 0, v: 0, el: null };
@@ -79,7 +80,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
     menu.classList.add('on'); fol.greet = true;
   }
   function toMenu(push = true) {
-    view = 'menu'; busy = false; menu.hidden = false; chap.hidden = true; bg.stop(); $('#bar').hidden = true; clear(); playFilm(); document.title = CFG.name + ' • ' + CFG.subtitle.split(',')[0]; if (push && location.hash.length > 2) history.pushState(null, '', '#/'); menu.classList.add('on'); $('#nm').setAttribute('width', 1060); const o = store.get(); [...list.children].forEach((b, i) => b.classList.toggle('read', !!o[i])); fol.size(); scrollTo(0, 0);
+    view = 'menu'; busy = false; menu.hidden = false; chap.hidden = true; bg.stop(); $('#bar').hidden = true; clear(); playFilm(); document.title = CFG.name + ' • ' + CFG.subtitle.split(',')[0]; if (push && location.hash.length > HP.length) history.pushState(null, '', HP); menu.classList.add('on'); $('#nm').setAttribute('width', 1060); const o = store.get(); [...list.children].forEach((b, i) => b.classList.toggle('read', !!o[i])); fol.size(); scrollTo(0, 0);
   }
   /* ---------- লুপ ভিডিও: দুই কপি পালা করে মিলিয়ে যায়, তাই লুপের জোড়া চোখে পড়ে না ---------- */
   const Loop = (el, voice) => ({
@@ -152,7 +153,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   function clear() { melt.stop(); late.clear(); end.stop(); sigh.stop(); outro.hi = false; if (io) io.disconnect(); if (wio) wio.disconnect(); boards = []; notes.innerHTML = ''; }
   const DIG = /^(টপিক\s+[০-৯]+(?:\s+ও\s+[০-৯]+)?:|[০-৯]+।)\s*/;
   function go(i, topic, fancy) {
-    const C = BOOK[i]; if (!C) return toMenu(); clear(); ci = i; view = 'chapter'; menu.hidden = true; film.pause(); chap.hidden = false; end.load(); bg.play(); $('#bar').hidden = false; document.title = C.n + ' • ' + CFG.name; const h = '#/' + (i + 1) + (topic ? '/' + (topic + 1) : ''); if (location.hash !== h) history.pushState(null, '', h);
+    const C = BOOK[i]; if (!C) return toMenu(); clear(); ci = i; view = 'chapter'; menu.hidden = true; film.pause(); chap.hidden = false; end.load(); bg.play(); $('#bar').hidden = false; document.title = C.n + ' • ' + CFG.name; const h = HP + (i + 1) + (topic ? '/' + (topic + 1) : ''); if (location.hash !== h) history.pushState(null, '', h);
     $('#cname').innerHTML = `<span>${bn(i + 1)}</span><h1>${esc(C.n)}</h1>`; $('#toc').open = false;
     $('#toc nav').innerHTML = C.C.map((o, j) => `<button data-j="${j}">${TeX.inl(o.t)}</button>`).join('');
     notes.innerHTML = C.C.map((o, j) => {
@@ -248,7 +249,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   $('#home').onclick = $('#back').onclick = () => leave(); $('#next').onclick = () => go(ci + 1, 0, true); $('#toc nav').onclick = e => { const b = e.target.closest('button'); if (b) { $('#toc').open = false; jump(+b.dataset.j); } };
   addEventListener('keydown', e => { if (e.key === 'Escape' && view === 'chapter' && !mine.box.open) { if ($('#toc').open) $('#toc').open = false; else leave(); } }); addEventListener('click', e => { if ($('#toc').open && !e.target.closest('#toc')) $('#toc').open = false; });
   addEventListener('scroll', () => { const h = document.documentElement.scrollHeight - innerHeight; $('#bar').style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`; }, { passive: true });
-  const route = e => { stopTrip(); const m = location.hash.match(/^#\/(\d+)(?:\/(\d+))?/); if (m && BOOK[m[1] - 1]) go(m[1] - 1, m[2] ? m[2] - 1 : 0); else if (e && view === 'chapter') leave(false); else toMenu(false); };
+  const route = e => { stopTrip(); const m = location.hash.match(HRE); if (m && BOOK[m[1] - 1]) go(m[1] - 1, m[2] ? m[2] - 1 : 0); else if (e && view === 'chapter') leave(false); else toMenu(false); };
   addEventListener('popstate', route);
   const fitEq = () => notes.querySelectorAll('.eq').forEach(e => { e.style.fontSize = ''; const p = e.parentElement, w = p.clientWidth - 42, r = w / e.offsetWidth; if (r < 1) e.style.fontSize = parseFloat(getComputedStyle(e).fontSize) * Math.max(.55, r) + 'px'; });
   let lw = 0; function resize() { fx.width = innerWidth; fx.height = innerHeight; if (view === 'chapter' && fol.s) { boards.forEach(b => b.size()); fitEq(); } }
@@ -257,8 +258,8 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   function step(dt) { hint.frame(dt); more.frame(dt); if (trip) return; tick++; fxFrame(dt); fol.frame(dt); if (view === 'chapter') { if (!melt.busy) boards.forEach(b => b.vis && b.frame(dt)); end.frame(); bg.frame(); sigh.frame(dt); } }
   function loop(T) { const dt = cl((T - last) / 1000, 0, .05); last = T; step(dt); requestAnimationFrame(loop); }
   const start = () => {
-    lw = innerWidth; hint.ready = true; hint.show(); hint.make(); ['pointerdown', 'keydown'].forEach(n => addEventListener(n, e => { if (hint.on && hint.real(e)) hint.bye(); }, true)); fol.s = new Chibi($('#fol'), 97); fol.size(); const R = document.documentElement.style; R.setProperty('--g1', Chibi.pic('joy', 'happy', 520, 560, 250)); R.setProperty('--g2', Puppet.face('half', 'smile', 262, 290, 225));
-    if (/^#\/\d+/.test(location.hash)) { $('#nm').setAttribute('width', 1060); route(); } resize(); requestAnimationFrame(loop); if (document.fonts) document.fonts.ready.then(resize);
+    lw = innerWidth; hint.ready = true; if (!(window.Gate && Gate.clicked)) hint.show(); hint.make(); ['pointerdown', 'keydown'].forEach(n => addEventListener(n, e => { if (hint.on && hint.real(e)) hint.bye(); }, true)); fol.s = new Chibi($('#fol'), 97); fol.size(); const R = document.documentElement.style; R.setProperty('--g1', Chibi.pic('joy', 'happy', 520, 560, 250)); R.setProperty('--g2', Puppet.face('half', 'smile', 262, 290, 225));
+    if (HRE.test(location.hash)) { $('#nm').setAttribute('width', 1060); route(); } resize(); requestAnimationFrame(loop); if (document.fonts) document.fonts.ready.then(resize);
   };
-  Promise.all([Puppet.ready, Chibi.ready]).then(start); if (!/^#\/\d+/.test(location.hash)) { toMenu(false); menu.classList.remove('on'); $('#nm').setAttribute('width', 0); intro(); }
-})();
+  Promise.all([Puppet.ready, Chibi.ready]).then(start); if (!HRE.test(location.hash)) { toMenu(false); menu.classList.remove('on'); $('#nm').setAttribute('width', 0); intro(); }
+});

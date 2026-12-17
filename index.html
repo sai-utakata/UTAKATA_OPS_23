@@ -14,10 +14,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:ital,wght@1,700&family=Baloo+Da+2:wght@500;700&family=Galada&family=Great+Vibes&family=Hind+Siliguri:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=111">
+<link rel="stylesheet" href="css/style.css?v=112">
 </head>
 <body>
 
+<div id="gate">
+  <canvas id="gblur" width="48" height="36" aria-hidden="true"></canvas>
+  <video id="gvid" src="media/gate.mp4" loop playsinline preload="auto" aria-hidden="true"></video>
+  <p id="gask">কোনটা পড়বে? <span lang="en">Pick one</span></p>
+  <button id="gphy" class="gpick" type="button"><b lang="en">Physics</b><small>পদার্থবিজ্ঞান</small></button>
+  <button id="gchem" class="gpick" type="button"><b lang="en">Chemistry</b><small>রসায়ন</small></button>
+  <button id="gsnd" type="button" aria-label="শব্দ চালু/বন্ধ"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9.5v5h3.6L12 19V5L6.6 9.5z"/><path class="w" d="M15.3 8.8a4.6 4.6 0 0 1 0 6.4M17.9 6.2a8.2 8.2 0 0 1 0 11.6"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+</div>
+<div id="go" hidden>
+  <canvas id="goblur" width="32" height="32" aria-hidden="true"></canvas>
+  <video id="govid" src="media/go.mp4" playsinline preload="auto" aria-hidden="true"></video>
+  <canvas id="gobud" aria-hidden="true"></canvas>
+  <button id="skip" type="button" lang="en">Skip ⏭</button>
+</div>
 <main id="menu">
   <div id="filmbg" aria-hidden="true"></div>
   <video id="film" preload="auto" loop playsinline aria-hidden="true"></video>
@@ -35,6 +49,7 @@
     <div id="themes" role="group" aria-label="থিম বদলাও"></div>
     <button id="snd"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M3 9.5v5h3.6L12 19V5L6.600 9.500z"/><path class="w" d="M15.300 8.800a4.600 4.600 0 0 1 0 6.400M17.900 6.200a8.200 8.200 0 0 1 0 11.600"/><path class="x" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
     <button class="yours">+ Create / Drop yours</button>
+    <button id="subj" type="button"></button>
     <a id="getapp" href="download.html">⬇ Download our app</a>
   </div>
 </main>
@@ -67,20 +82,23 @@
 <!-- সব লেখা, ভিডিওর নাম আর সেটিং data/content.js ফাইলে। Admin Panel ওটাই বদলায়। -->
 <script src="data/content.js"></script>
 <script>if (!window.SITE) document.write('<script src="data/original.js"><\/script>');</script>
-<script src="js/art.js?v=111"></script>
-<script src="js/puppet.js?v=111"></script>
-<script src="js/cast.js?v=111"></script>
-<script src="js/chibi-art.js?v=111"></script>
-<script src="js/chibi.js?v=111"></script>
-<script src="js/math.js?v=111"></script>
-<script src="js/scenes1.js?v=111"></script>
-<script src="js/scenes2.js?v=111"></script>
-<script src="js/drag-art.js?v=111"></script>
-<script src="js/drag.js?v=111"></script>
-<script src="js/melt-art.js?v=111"></script>
+<script src="js/art.js?v=112"></script>
+<script src="js/puppet.js?v=112"></script>
+<script src="js/cast.js?v=112"></script>
+<script src="js/chibi-art.js?v=112"></script>
+<script src="js/chibi.js?v=112"></script>
+<script src="js/math.js?v=112"></script>
+<script src="js/scenes1.js?v=112"></script>
+<script src="js/scenes2.js?v=112"></script>
+<script src="data/chem.js?v=112"></script>
+<script src="js/chem-scenes.js?v=112"></script>
+<script src="js/drag-art.js?v=112"></script>
+<script src="js/drag.js?v=112"></script>
+<script src="js/melt-art.js?v=112"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/melt.js?v=111"></script>
-<script src="js/mine.js?v=111"></script>
-<script src="js/app.js?v=111"></script>
+<script src="js/melt.js?v=112"></script>
+<script src="js/mine.js?v=112"></script>
+<script src="js/gate.js?v=112"></script>
+<script src="js/app.js?v=112"></script>
 </body>
 </html>
