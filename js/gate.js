@@ -12,6 +12,8 @@
     const sw = $('#subj'); if (sw) { sw.innerHTML = '← <b>Physics</b> / <b>Chemistry</b>'; sw.title = 'আবার বিষয় বাছাইয়ের পাতায় যাও'; sw.setAttribute('aria-label', 'বিষয় বাছাইয়ের পাতায় ফিরে যাও'); sw.onclick = () => { location.href = location.pathname; }; }
   }
   window.Gate = { ready, subject: 'phy', clicked: false };
+  /* মোবাইলে "Download our app" আর "Create / Drop yours" নামের ঠিক নিচে যায়, ওপরের ভিডিও খালি থাকে; বড় পর্দায় আগের জায়গায় */
+  { const mq = matchMedia('(max-width: 899px)'), under = $('#under'), top = $('#top'), put = () => { [$('#top .yours') || $('#under .yours'), $('#getapp')].forEach(e => { if (e) (mq.matches ? under : top).append(e); }); }; if (under && top) { put(); mq.addEventListener('change', put); } }
   const h = location.hash, draft = /[?&]draft/.test(location.search);
   /* অধ্যায়ের লিংক বা রিফ্রেশে সরাসরি সেই অধ্যায়: প্রথম পাতা আর লোডিং ভিডিও আসে না */
   if (draft || /^#\/(c\/)?\d+/.test(h)) { apply(/^#\/c\//.test(h) ? 'chem' : 'phy'); $('#gate').remove(); $('#go').remove(); done(); return; }
