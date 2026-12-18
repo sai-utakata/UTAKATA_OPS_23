@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sai-utakata.github.io/UTAKATA_OPS_23/sitemap.xml
