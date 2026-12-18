@@ -51,6 +51,8 @@
   const finish = () => { if (gone) return; gone = true; ov.pause(); go.classList.add('out'); done(); setTimeout(() => { go.remove(); cancelAnimationFrame(raf); }, 600); };
   const pick = s => {
     if (Gate.clicked) return; Gate.clicked = true; apply(s); history.pushState(null, '', s === 'chem' ? '#/c/' : '#/'); /* ব্রাউজারের Back চাপলে আবার প্রথম পাতায় */ addEventListener('popstate', () => { if (location.hash.length < 2) location.reload(); }); try { sessionStorage.setItem('sai-subj', s); } catch (e) { }
+    /* iPhone/Safari: সূচিপত্রের ভিডিওকে এই ছোঁয়ার মধ্যেই একবার চালিয়ে "অনুমতি" নিয়ে রাখি, নইলে লোডিং ভিডিওর পরে নিজে চলে না (ফাঁকা থাকে) */
+    const f = $('#film'); if (f && !f.getAttribute('src')) { const TH = SITE.themes.filter(t => t.video); let v = null; try { v = localStorage.getItem('sai-theme'); } catch (e) { } const T = TH.find(t => t.video === v) || TH[0]; if (T) { f.src = T.video; if (T.poster) f.poster = T.poster; f.muted = true; const p = f.play(); if (p) p.then(() => { if (!gone) f.pause(); }, () => { }); } }
     (s === 'chem' ? R : L).classList.add('chosen'); gate.classList.add('leave'); gv.pause(); gate.hidden = true; document.documentElement.classList.remove('gated');
     if (calm) return finish();
     go.hidden = false; ov.muted = !want; ov.currentTime = 0; ov.play().catch(() => { ov.muted = true; ov.play().catch(finish); }); ov.onended = finish; ov.onerror = finish;

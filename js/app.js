@@ -29,7 +29,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   const sndUI = () => { const on = sound; /* ব্রাউজার শব্দ আটকে রাখলেও সাউন্ড চালুই দেখায়: প্রথম ছোঁয়াতেই বাজবে */ snd.classList.toggle('off', !on); snd.setAttribute('aria-label', on ? 'সাউন্ড বন্ধ করো' : 'সাউন্ড চালু করো'); snd.title = quiet() ? 'এই ভিডিওতে সাউন্ড নেই' : on ? 'সাউন্ড বন্ধ করো' : 'সাউন্ড চালু করো'; };
   /* কোনো চাপ বা বার্তা ছাড়াই সব শুরু হয়। ব্রাউজার শব্দ আটকালে ভিডিও তখনই নিঃশব্দে চলে, আর পাতায় প্রথম যে চাপই পড়ুক তার সাথেই গান চালু হয়। */
   /* ব্রাউজার শব্দসহ চালাতে না দিলে যেসব ভিডিও নিঃশব্দে চালানো হয়েছে, প্রথম ছোঁয়াতেই সবগুলোর শব্দ ফেরে */
-  const hushed = new Set(), hush = v => { held = true; v.muted = true; hushed.add(v); hint.show(); };
+  const hushed = new Set(), hush = v => { held = true; v.muted = true; v.defaultMuted = true; v.setAttribute('muted', ''); hushed.add(v); hint.show(); }; /* Safari শুধু muted বৈশিষ্ট্য থাকলে নিজে চালায় */
   /* শব্দ আটকে থাকলে ছোট চরিত্রটা লাফিয়ে ডাকে। একবার ছুঁলে চিরদিনের জন্য চলে যায়। */
   const hint = {
     el: $('#hint'), s: null, x: 0, from: 0, to: 0, u: 1, wait: .8, on: false, gone: false, /* প্রতিবার সাইট খুললেই আসে, প্রথম ক্লিকে চলে যায় */
@@ -61,6 +61,8 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   const playFilm = async () => {
     if (!now()) return film.pause(); film.muted = !sound; held = false;
     try { await film.play(); } catch (e) { /* শব্দ ছাড়াও আটকে দিলে (ব্যাটারি সেভার, লো পাওয়ার মোড) প্রথম ছোঁয়াতেই চলবে: unlock দেখো */ if (e.name === 'NotAllowedError') { hush(film); film.play().catch(() => { }); } } sndUI();
+    /* কোনো কারণে তবুও না চললে (Safari কখনো চুপচাপ থেমে থাকে) একবার শব্দ ছাড়া চালাই; প্রথম ছোঁয়ায় শব্দ ফেরে */
+    setTimeout(() => { if (view === 'menu' && film.paused && now() && !document.hidden) { hush(film); film.play().catch(() => { }); sndUI(); } }, 1800);
   };
   const setTheme = i => { th = i; const T = now(); if (!T) { $('#themes').innerHTML = ''; return; } const p = T.pos || [50, 50]; menu.classList.toggle('tall', !!T.tall); $('#filmbg').style.backgroundImage = T.tall ? `url("${T.poster}")` : ''; /* লম্বা (মোবাইলে তোলা) ভিডিও পুরোটা দেখায়, পাশে তারই ঝাপসা রং */ menu.style.setProperty('--px', p[0] + '%'); menu.style.setProperty('--pm', p[1] + '%'); [...$('#themes').children].forEach((b, j) => b.hidden = !own && j === i); if (film.getAttribute('src') !== T.video) { const first = !film.getAttribute('src'); film.removeAttribute('poster'); src(film, T.video, T.poster); if (!first && view === 'menu') playFilm(); } sndUI(); };
   THEME.forEach((T, i) => { const b = document.createElement('button'), m = new Image(); b.title = T.title; b.setAttribute('aria-label', 'থিম: ' + T.title); m.alt = ''; m.src = T.thumb || T.poster || ''; b.append(m); b.onclick = () => { if (own) mine.pick('', 'menu'); setTheme(i); try { localStorage.setItem('sai-theme', T.video); } catch (e) { } }; $('#themes').append(b); });
@@ -71,7 +73,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
   /* অ্যাপ হিসেবে রাখার ব্যবস্থা (ব্রাউজারের নিজের ইনস্টল আইকন দিয়ে) */
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').catch(() => { });
   snd.onclick = () => { if (held) return unlock(); sound = !sound; film.muted = !sound; if (bg.on) bg.V[bg.n].muted = !sound; sndUI(); };
-  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; if (view === 'menu' && film.paused && now()) film.play().catch(() => { }); hushed.forEach(v => { if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
+  const unlock = e => { if (!held || e && (e.key === 'Escape' || e.target.closest && e.target.closest('#snd')) || navigator.userActivation && !navigator.userActivation.hasBeenActive) return; held = false; if (hint.real(e)) hint.bye(); film.muted = !sound; if (view === 'menu' && film.paused && now()) film.play().catch(() => { }); hushed.forEach(v => { v.removeAttribute('muted'); v.defaultMuted = false; if (v !== film) v.muted = !sound; }); hushed.clear(); sndUI(); };
   for (const n of ['pointerdown', 'mousedown', 'pointerup', 'touchend', 'click', 'keydown']) addEventListener(n, unlock, true);
   async function intro() {
     await mineUp; playFilm(); await Promise.race([document.fonts ? document.fonts.load('160px "Great Vibes"', CFG.name) : 0, wait(1600)]).catch(() => { });
