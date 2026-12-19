@@ -247,7 +247,7 @@ let view = 'menu', ci = 0, busy = false, boards = [], io, wio, mouse = { x: inne
     if (fol.s && e.target !== mouse.el) { mouse.el = e.target; const el = e.target.closest ? e.target : null; if (el && el.closest('button,input,summary')) fol.s.feel('happy', 1); else if (el && el.closest('.fx,.fig,.nb')) fol.s.feel('wow', .8); } if (mouse.v > 5 && fol.s) { fol.s.feel('wow', .7); mouse.v = 0; }
   });
   addEventListener('pointerdown', e => {
-    if (!fol.s) return; fol.idle = 0; if (e.pointerType === 'touch') { mouse.x = e.clientX; mouse.y = e.clientY; if (busy) return; fol.touch = 1.6; fol.tx = cl(e.clientX + (e.clientX > innerWidth / 2 ? -58 : 58), 46, innerWidth - 46); fol.ty = cl(e.clientY + 30, 170, innerHeight); fol.x = fol.tx; fol.y = fol.ty; fol.op = .05; fol.s.feel('happy', 1.4); fol.s.jump(.8); burst(fol.tx, fol.ty - 70, 8); } else { fol.s.jump(); fol.s.feel('happy', 1.5); burst(e.clientX, e.clientY, 5); }
+    if (!fol.s) return; if (e.pointerType === 'touch') return; /* আঙুলে ছুঁলে সঙ্গী আসে না; শুধু মাউসে আসে */ fol.idle = 0; { fol.s.jump(); fol.s.feel('happy', 1.5); burst(e.clientX, e.clientY, 5); }
   });
 
   /* ---------- নিয়ন্ত্রণ ---------- */

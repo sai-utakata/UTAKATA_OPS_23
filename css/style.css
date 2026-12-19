@@ -1,4 +1,6 @@
-:root { --ink: #33273B; --soft: #6B5A70; --paper: #FFFCFB; --page: #2A1226; --a: #8B3F63; --tint: #FBEFF3; --hl: #FFD9E4; --board: #171C3A; --body: 'Hind Siliguri', 'Nirmala UI', 'Noto Sans Bengali', sans-serif; --label: 'Baloo Da 2', 'Hind Siliguri', 'Nirmala UI', sans-serif; --title: 'Galada', 'Baloo Da 2', 'Nirmala UI', serif; --math: 'Cambria Math', Cambria, 'STIX Two Math', 'Times New Roman', serif; }
+/* Hind Siliguri-তে ১ ভাঙা দেখায়, তাই বাংলা অঙ্কগুলো Noto Sans Bengali থেকে */
+@font-face { font-family: 'BnNum'; font-weight: 400 700; font-display: swap; src: url(https://fonts.gstatic.com/s/notosansbengali/v33/Cn-fJsCGWQxOjaGwMQ6fIiMywrNJIky6nvd8BjzVMvJx2mc4I3mYvNY.woff2) format('woff2'); unicode-range: U+09E6-09EF; }
+:root { --ink: #33273B; --soft: #6B5A70; --paper: #FFFCFB; --page: #2A1226; --a: #8B3F63; --tint: #FBEFF3; --hl: #FFD9E4; --board: #171C3A; --body: 'BnNum', 'Hind Siliguri', 'Nirmala UI', 'Noto Sans Bengali', sans-serif; --label: 'Baloo Da 2', 'Hind Siliguri', 'Nirmala UI', sans-serif; --title: 'Galada', 'Baloo Da 2', 'Nirmala UI', serif; --math: 'Cambria Math', Cambria, 'STIX Two Math', 'Times New Roman', serif; }
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { background: #14264F; -webkit-text-size-adjust: 100%; scrollbar-color: #B58AA0 transparent; }

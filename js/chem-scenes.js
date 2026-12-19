@@ -27,8 +27,8 @@ S.cScope = t => {
 };
 S.cSteps = t => {
   const s = ['বিষয় ঠিক করা', 'ধারণা নেওয়া', 'প্রস্তুতি', 'পরীক্ষণ', 'তথ্য বিশ্লেষণ', 'ফলাফল'], k = Math.floor(t / 1.3) % 7; let f = [320, 200];
-  s.forEach((q, i) => { const x = 70 + (i % 3) * 250, y = 110 + Math.floor(i / 3) * 140, on = i < k, cur = i === k - 1, X = Math.floor(i / 3) ? 570 - (i % 3) * 250 : x; const col = on ? [P, O, Y, G, B, V][i] : D; Q(X - 80, y - 32, 160, 64, col, on ? col + '33' : 0, 14, cur ? 4 : 2.5); T((i + 1) + '', X - 62, y, col, 22); T(q, X + 12, y, on ? W : D, 16, 'center', 120); if (cur) f = [X, y + 34]; if (i !== 2 && i < 5) { const nx = Math.floor((i + 1) / 3) ? 570 - ((i + 1) % 3) * 250 : 70 + ((i + 1) % 3) * 250; if (Math.floor(i / 3) === Math.floor((i + 1) / 3)) A(X + (nx > X ? 82 : -82), y, nx + (nx > X ? -84 : 84), y, on ? Y : F); } });
-  A(570, 144, 570, 214, k > 3 ? Y : F); cap('ধাপগুলো পরপর আসে, উল্টাপাল্টা করা যায় না'); return f;
+  s.forEach((q, i) => { const x = 90 + (i % 3) * 230, y = 110 + Math.floor(i / 3) * 140, on = i < k, cur = i === k - 1, X = Math.floor(i / 3) ? 550 - (i % 3) * 230 : x; const col = on ? [P, O, Y, G, B, V][i] : D; Q(X - 80, y - 32, 160, 64, col, on ? col + '33' : 0, 14, cur ? 4 : 2.5); T((i + 1) + '', X - 62, y, col, 22); T(q, X + 12, y, on ? W : D, 16, 'center', 120); if (cur) f = [X, y + 34]; if (i !== 2 && i < 5) { const nx = Math.floor((i + 1) / 3) ? 550 - ((i + 1) % 3) * 230 : 90 + ((i + 1) % 3) * 230; if (Math.floor(i / 3) === Math.floor((i + 1) / 3)) A(X + (nx > X ? 82 : -82), y, nx + (nx > X ? -84 : 84), y, on ? Y : F); } });
+  A(550, 144, 550, 214, k > 3 ? Y : F); cap('ধাপগুলো পরপর আসে, উল্টাপাল্টা করা যায় না'); return f;
 };
 S.cHazard = t => {
   const h = [['বিস্ফোরক', O, 0], ['দাহ্য', R, 1], ['বিষাক্ত', V, 2], ['ক্ষয়কারী', Y, 3], ['তেজস্ক্রিয়', G, 4], ['পরিবেশের ক্ষতি', B, 5]], k = Math.floor(t / 1.6) % 6;

@@ -18,8 +18,8 @@ const H = window.H = {
     c.beginPath(); c.moveTo(X, Y2); c.lineTo(X - h * Math.cos(a - .45), Y2 - h * Math.sin(a - .45)); c.lineTo(X - h * Math.cos(a + .45), Y2 - h * Math.sin(a + .45)); c.closePath(); c.fillStyle = col; c.fill();
   },
   T(s, x, y, col = W, size = 17, al = 'center', max) {
-    let z = size * tf; const f = n => c.font = '600 ' + n + "px 'Hind Siliguri','Nirmala UI','Noto Sans Bengali',sans-serif";
-    f(z); if (max) { const w = c.measureText(s).width; if (w > max) f(z *= max / w); }
+    let z = size * tf; const f = n => c.font = '600 ' + n + "px 'BnNum','Hind Siliguri','Nirmala UI','Noto Sans Bengali',sans-serif";
+    f(z); /* লেখা কখনো চিত্রের বাইরে যাবে না: জায়গা কম হলে ছোট হয়ে যায় */ const room = (al === 'center' ? 2 * Math.min(x, 640 - x) : al === 'right' || al === 'end' ? x : 640 - x) - 10; max = Math.max(40, Math.min(max || 1e9, room)); { const w = c.measureText(s).width; if (w > max) f(z *= max / w); }
     c.fillStyle = col; c.textAlign = al; c.textBaseline = 'middle'; c.fillText(s, x, y);
   },
   cap(s, col = Y) { H.T(s, 320, 380, col, 18, 'center', 610); },
@@ -54,9 +54,9 @@ S.units = t => {
   cap('৭টি মৌলিক রাশি থেকেই বাকি সব রাশি তৈরি'); return [320, 182];
 };
 S.prefix = t => {
-  const a = [['n', -9, 'ভাইরাস'], ['μ', -6, 'কোষ'], ['m', -3, 'পিঁপড়া'], ['1', 0, 'মানুষ'], ['k', 3, 'পাহাড়'], ['M', 6, 'পৃথিবী'], ['G', 9, 'সূর্য']], i = Math.floor(t / 1.8) % 7, X = j => 56 + j * 88;
+  const a = [['n', -9, 'ভাইরাস'], ['μ', -6, 'কোষ'], ['m', -3, 'পিঁপড়া'], ['1', 0, 'মানুষ'], ['k', 3, 'পাহাড়'], ['M', 6, 'পৃথিবী'], ['G', 9, 'সূর্য']], i = Math.floor(t / 1.8) % 7, X = j => 60 + j * 84;
   L(40, 240, 600, 240, W, 3); a.forEach((q, j) => { const on = j === i; L(X(j), 228, X(j), 252, on ? Y : D, 3); T(q[0], X(j), 275, on ? Y : W, 24); T('10' + String(q[1]).replace('-', '⁻').replace('9', '⁹').replace('6', '⁶').replace('3', '³').replace('0', '⁰'), X(j), 308, on ? Y : D, 18); });
-  const r = 8 + i * 9; ball(X(i), 222 - r - Math.abs(Math.sin(t * 3.5)) * 14, r, P); T(a[i][2] + ' (মিটারের হিসাবে আকার)', 320, 50, W, 21); cap('এক ধাপ ডানে = ১০০০ গুণ বড়'); return [X(i), 200];
+  const r = 8 + i * 8; ball(X(i), 222 - r - Math.abs(Math.sin(t * 3.5)) * 14, r, P); T(a[i][2] + ' (মিটারের হিসাবে আকার)', 320, 50, W, 21); cap('এক ধাপ ডানে = ১০০০ গুণ বড়'); return [X(i), 200];
 };
 S.vernier = (t, p) => {
   const v = Math.round(p.v * 10) / 10, M = Math.floor(v + 1e-6), j = Math.round((v - M) * 10), u = 34, x0 = 150, X = m => x0 + (m - v) * u;
