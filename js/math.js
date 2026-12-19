@@ -36,7 +36,7 @@
       if (l.startsWith('# ')) { out.push(`<h3 class="blk">${inl(l.slice(2))}</h3>`); i++; }
       else if (l.startsWith('- ')) out.push(`<ul class="blk">${run('- ').map(x => `<li>${inl(x)}</li>`).join('')}</ul>`);
       else if (l.startsWith('= ')) out.push(`<div class="blk fx" data-mood="think">${run('= ').map(x => `<div class="m eq">${math(x)}</div>`).join('')}</div>`);
-      else if (l.startsWith('~ ')) out.push(`<dl class="blk">${run('~ ').map(x => { const k = x.indexOf(':'); return `<div><dt>${esc(x.slice(0, k))}</dt><dd>${inl(x.slice(k + 1).trim())}</dd></div>`; }).join('')}</dl>`);
+      else if (l.startsWith('~ ')) out.push(`<dl class="blk">${run('~ ').map(x => { const k = x.indexOf(':'); return `<div><dt>${inl(x.slice(0, k))}</dt><dd>${inl(x.slice(k + 1).trim())}</dd></div>`; }).join('')}</dl>`);
       else if (l.startsWith('> ')) out.push(`<aside class="blk side ex" data-mood="proud"><span class="pic g1" aria-hidden="true"></span><div><strong>উদাহরণ</strong>${run('> ').map(x => `<p>${inl(x)}</p>`).join('')}</div></aside>`);
       else if (l.startsWith('! ')) out.push(`<aside class="blk side nb" data-mood="wow"><span class="pic g2" aria-hidden="true"></span><div><strong>মনে রাখো</strong>${run('! ').map(x => `<p>${inl(x)}</p>`).join('')}</div></aside>`);
       else if (l.startsWith('|')) { const r = run('|').map(x => x.replace(/\|\s*$/, '').split('|').map(y => inl(y.trim()))); out.push(`<div class="blk tb${r[0].length > 3 ? ' wide' : ''}"><table><thead><tr>${r[0].map(x => `<th>${x}</th>`).join('')}</tr></thead><tbody>${r.slice(1).map(q => `<tr>${q.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`); }
