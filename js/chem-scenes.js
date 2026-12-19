@@ -293,7 +293,7 @@ S.cBase = t => {
 S.cPH = (t, p) => {
   const v = p.v, hue = v < 7 ? v / 7 * 120 : 120 + (v - 7) / 7 * 150, col = `hsl(${hue},80%,55%)`; for (let i = 0; i < 15; i++) Q(40 + i * 37.3, 250, 37.3, 40, 0, `hsl(${i < 7 ? i / 7 * 120 : 120 + (i - 7) / 7 * 150},80%,55%)`, 0); for (let i = 0; i <= 14; i++) T(i + '', 58 + i * 37.3, 306, W, 14);
   const x = 58 + v * 37.3; PL([[x - 10, 236], [x + 10, 236], [x, 248]], Y, 2, Y, true); beaker(320, 210, 140, 140, .7, col.replace('hsl', 'hsla').replace(')', ',.6)')); T('pH = ' + v.toFixed(1), 320, 50, col, 30);
-  const nm = v < 6.95 ? 'এসিড' : v > 7.05 ? 'ক্ষার' : 'নিরপেক্ষ'; T(nm, 320, 230 - 50, W, 22); T('পাকস্থলী ≈ 2  •  রক্ত 7.4  •  সাবান ≈ 10', 320, 340, D, 15); cap('pH = −log[H⁺]: 7-এর নিচে এসিড, ওপরে ক্ষার'); return [x, 240];
+  const nm = v < 6.95 ? 'এসিড' : v > 7.05 ? 'ক্ষার' : 'নিরপেক্ষ'; T(nm, 320, 230 - 50, W, 22); T('পাকস্থলী ≈ 1  •  রক্ত 7.4  •  সাবান ≈ 10', 320, 340, D, 15); cap('pH = −log[H⁺]: 7-এর নিচে এসিড, ওপরে ক্ষার'); return [x, 240];
 };
 S.cNeutralize = t => {
   for (let i = 0; i < 9; i++) { Dt(170 + i * 30, 60 + sin(t + i) * 4, 22, '#3a4a62'); } for (let i = 0; i < 14; i++) { const q = cy(t + rnd(i) * 3, 1.6); Dt(150 + rnd(i) * 300, 90 + q * 190, 4, q < .5 ? Y : O); }
@@ -307,8 +307,8 @@ S.cWater = t => {
 
 /* ১০ ধাতু-অধাতু */
 S.cCrust = t => {
-  const d = [['O', 46, R], ['Si', 27, B], ['Al', 8.4, G], ['Ca', 8, Y], ['Fe', 5, V], ['Na', 3, P], ['K', 3, O], ['Mg', 2, W]]; let a0 = -Math.PI / 2 + t * .1; const x = 210, y = 200, k = Math.floor(t / 1.3) % 8; let f;
-  d.forEach((q, i) => { const a1 = a0 + TAU * q[1] / 102.4, r = i === k ? 140 : 128, am = (a0 + a1) / 2, ox = i === k ? cos(am) * 10 : 0, oy = i === k ? sin(am) * 10 : 0; PL([[x + ox, y + oy], ...Array.from({ length: 20 }, (_, j) => [x + ox + cos(a0 + (a1 - a0) * j / 19) * r, y + oy + sin(a0 + (a1 - a0) * j / 19) * r])], NAVY, 2, q[2], true); if (i === k) f = [x + cos(am) * 90, y + sin(am) * 90]; a0 = a1; });
+  const d = [['O', 46, R], ['Si', 27, B], ['Al', 8.4, G], ['Ca', 4, Y], ['Fe', 5, V], ['Na', 3, P], ['K', 3, O], ['Mg', 2, W], ['অন্যান্য', 2, '#8a8f9c']]; let a0 = -Math.PI / 2 + t * .1; const x = 210, y = 200, k = Math.floor(t / 1.3) % d.length; let f;
+  d.forEach((q, i) => { const a1 = a0 + TAU * q[1] / 100.4, r = i === k ? 140 : 128, am = (a0 + a1) / 2, ox = i === k ? cos(am) * 10 : 0, oy = i === k ? sin(am) * 10 : 0; PL([[x + ox, y + oy], ...Array.from({ length: 20 }, (_, j) => [x + ox + cos(a0 + (a1 - a0) * j / 19) * r, y + oy + sin(a0 + (a1 - a0) * j / 19) * r])], NAVY, 2, q[2], true); if (i === k) f = [x + cos(am) * 90, y + sin(am) * 90]; a0 = a1; });
   T(d[k][0], 480, 150, d[k][2], 48); T(d[k][1] + '%', 480, 210, W, 30); cap('ভূত্বকে সবচেয়ে বেশি অক্সিজেন, ধাতুর মধ্যে অ্যালুমিনিয়াম'); return f;
 };
 S.cFurnace = t => {
